@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angelus Niger — Angeologia e Tarologia</title>
+<meta name="description" content="Angelus Niger: portal de Angeologia e Tarologia. Conheça os 72 anjos da Cabala, descubra o seu anjo pela data de nascimento, explore a hierarquia angelical e os 78 arcanos do tarô.">
+<meta name="theme-color" content="#070d24">
+<meta property="og:title" content="Angelus Niger — Angeologia e Tarologia">
+<meta property="og:description" content="Os 72 anjos da Cabala, a hierarquia angelical e os 78 arcanos do tarô. Descubra o seu anjo e tire a sua carta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.angelusniger.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Angelus Niger — Angeologia e Tarologia (nova versão, arquivo único)
+  Fontes dos dados dos 72 anjos:
+  - Períodos de regência consecutivos (5 dias a partir de 21/03) e coros:
+    tabela "The 72 Angels of Kabbalah: Names, Dates and Meanings"
+    (kabbalahapp.com/en/72-angels-of-kabbalah), tradição do Shem HaMephorash
+    (Êxodo 14:19-21); ver também Wikipedia, "Shem HaMephorash".
+  - Salmos associados: tabela tradicional dos anjos cabalísticos
+    (Occult Encyclopedia, "Kabbalistic angel", versículos por Ambelain),
+    numeração hebraica dos Salmos.
+  Textos de interpretação e significados do tarô: redação original deste portal.
+-->
+<style>
+:root{
+  --bg:#070d24; --bg2:#0b1533; --panel:#101c42; --panel2:#0d1838;
+  --gold:#c9a227; --gold2:#e8cf7a; --gold-soft:rgba(201,162,39,.16);
+  --text:#eef1ff; --muted:#bcc6ea; --line:rgba(201,162,39,.38);
+  --radius:14px; --max:1100px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255,255,255,.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 68%, rgba(232,207,122,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 62% 44%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 76%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 5% 84%, rgba(255,255,255,.35) 50%, transparent 51%),
+    linear-gradient(180deg,#050a1e 0%, var(--bg) 30%, var(--bg2) 100%);
+  background-attachment:fixed;
+  line-height:1.65; font-size:17px;
+}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif; line-height:1.2; color:#fff; margin:0 0 .5em}
+h1{font-size:2.6rem; font-weight:700}
+h2{font-size:2rem; font-weight:600}
+h3{font-size:1.45rem; font-weight:600}
+p{margin:0 0 1em}
+a{color:var(--gold2)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--gold2); outline-offset:2px; border-radius:4px}
+.skip{position:absolute; left:-9999px; top:0; background:var(--gold); color:#111; padding:.6rem 1rem; z-index:99; font-weight:700}
+.skip:focus{left:0}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 1rem}
+header.site{
+  position:sticky; top:0; z-index:50;
+  background:rgba(5,10,30,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:.8rem; padding:.7rem 0 .3rem}
+.brand .mark{
+  width:44px; height:44px; flex:0 0 44px; border:2px solid var(--gold); border-radius:50%;
+  display:grid; place-items:center; font-family:"Cormorant Garamond",serif; font-size:1.3rem; color:var(--gold2);
+  background:radial-gradient(circle at 50% 35%, #1b2a5e, #070d24);
+}
+.brand .name{font-family:"Cormorant Garamond",serif; font-size:1.5rem; font-weight:700; letter-spacing:.04em; color:#fff; line-height:1.1}
+.brand .tag{font-size:.82rem; color:var(--muted); letter-spacing:.14em; text-transform:uppercase}
+nav.main{display:flex; flex-wrap:wrap; gap:.4rem; padding:.5rem 0 .8rem}
+nav.main a{
+  text-decoration:none; color:var(--text); font-size:.92rem; font-weight:600;
+  padding:.42rem .8rem; border:1px solid rgba(188,198,234,.28); border-radius:999px;
+  background:rgba(16,28,66,.55);
+}
+nav.main a:hover{border-color:var(--gold); color:#fff}
+nav.main a[aria-current="page"]{background:var(--gold); color:#14100a; border-color:var(--gold)}
+main{padding:1.6rem 0 3rem}
+section.page{padding:.4rem 0 1rem}
+html.js section.page{display:none}
+html.js section.page.active{display:block}
+.hero{text-align:center; padding:2.2rem 1rem 1.6rem}
+.hero .kicker{letter-spacing:.28em; text-transform:uppercase; color:var(--gold2); font-size:.8rem; font-weight:700}
+.hero h1{font-size:clamp(2.4rem,6vw,3.6rem); margin:.3rem 0}
+.hero .sub{max-width:640px; margin:0 auto 1.2rem; color:var(--muted); font-size:1.08rem}
+.hero .rule{width:180px; height:2px; margin:1rem auto; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.grid{display:grid; gap:1rem}
+.grid.two{grid-template-columns:1fr}
+.grid.cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+@media(min-width:760px){ .grid.two{grid-template-columns:1fr 1fr} }
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line); border-radius:var(--radius); padding:1.2rem;
+}
+.card h3{color:var(--gold2)}
+.card p{color:var(--muted)}
+.vitrine{display:block; text-decoration:none; color:var(--text); transition:transform .15s ease, border-color .15s ease}
+.vitrine:hover{transform:translateY(-3px); border-color:var(--gold)}
+.vitrine .glyph{font-size:2.2rem; color:var(--gold2); line-height:1}
+.btn{
+  display:inline-block; cursor:pointer; font:inherit; font-weight:700; text-decoration:none;
+  background:var(--gold); color:#14100a; border:1px solid var(--gold);
+  padding:.65rem 1.3rem; border-radius:999px;
+}
+.btn:hover{background:var(--gold2); color:#14100a}
+.btn.ghost{background:transparent; color:var(--gold2)}
+.btn.ghost:hover{background:var(--gold-soft); color:#fff}
+.prose{max-width:760px}
+.prose h2{margin-top:1.6rem}
+.prose h2:first-child{margin-top:0}
+.prose p{color:#dfe6ff}
+.prose .lead{font-size:1.12rem; color:#fff}
+blockquote{
+  margin:1.2rem 0; padding:1rem 1.2rem; border-left:3px solid var(--gold);
+  background:var(--gold-soft); border-radius:0 var(--radius) var(--radius) 0; color:#f3ecd2;
+}
+blockquote p{margin:0}
+.triade{margin:1.4rem 0}
+.triade>h3{color:var(--gold2); border-bottom:1px solid var(--line); padding-bottom:.4rem}
+.choir-grid{display:grid; gap:1rem; grid-template-columns:1fr}
+@media(min-width:760px){ .choir-grid{grid-template-columns:repeat(3,1fr)} }
+.choir .arch{color:var(--gold2); font-weight:600; font-size:.92rem}
+.toolbar{display:flex; flex-wrap:wrap; gap:.6rem; align-items:end; margin:1rem 0 1.2rem}
+.field{display:flex; flex-direction:column; gap:.3rem}
+.field label{font-size:.85rem; font-weight:600; color:var(--muted)}
+input[type="search"], input[type="date"], select{
+  font:inherit; color:var(--text); background:#0a1430; border:1px solid rgba(188,198,234,.4);
+  border-radius:10px; padding:.55rem .7rem; min-height:44px;
+}
+input[type="date"]{color-scheme:dark}
+.angel-card, .tarot-card{
+  text-align:left; cursor:pointer; font:inherit; color:var(--text); width:100%;
+  background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border:1px solid var(--line); border-radius:var(--radius); padding:1rem;
+  transition:transform .15s ease, border-color .15s ease;
+}
+.angel-card:hover, .tarot-card:hover{transform:translateY(-3px); border-color:var(--gold)}
+.angel-card .num{font-size:.8rem; color:var(--gold2); font-weight:700; letter-spacing:.08em}
+.angel-card .nm, .tarot-card .nm{font-family:"Cormorant Garamond",serif; font-size:1.35rem; font-weight:700; color:#fff; margin:.15rem 0}
+.angel-card .meta, .tarot-card .meta{font-size:.86rem; color:var(--muted)}
+.angel-card .virt{font-size:.9rem; color:#dfe6ff; margin-top:.4rem}
+.tarot-card{text-align:center; padding:1.2rem .8rem}
+.tarot-card .sym{font-size:2rem; color:var(--gold2); line-height:1.1}
+.tarot-card .roman{font-family:"Cormorant Garamond",serif; color:var(--gold2); font-weight:700; letter-spacing:.12em}
+.tabs{display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0}
+.tabs button{
+  font:inherit; font-weight:600; cursor:pointer; color:var(--text);
+  background:rgba(16,28,66,.55); border:1px solid rgba(188,198,234,.28);
+  border-radius:999px; padding:.5rem 1rem; min-height:44px;
+}
+.tabs button[aria-pressed="true"]{background:var(--gold); color:#14100a; border-color:var(--gold)}
+dialog{
+  border:1px solid var(--gold); border-radius:var(--radius); padding:0; max-width:min(560px,92vw);
+  background:linear-gradient(180deg,#12204e,#0a1430); color:var(--text);
+}
+dialog::backdrop{background:rgba(3,6,18,.75)}
+.dlg-body{padding:1.4rem}
+.dlg-body h3{font-size:1.8rem}
+.dlg-close{margin-top:1rem}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:.3rem .9rem; margin:1rem 0}
+.kv dt{color:var(--gold2); font-weight:700}
+.kv dd{margin:0; color:#dfe6ff}
+.result{margin-top:1.2rem}
+.result .card{border-color:var(--gold)}
+.flip-wrap{display:flex; flex-direction:column; align-items:center; gap:1.2rem; margin:1.4rem 0}
+.flip{width:230px; height:360px; perspective:1200px}
+.flip-inner{position:relative; width:100%; height:100%; transition:transform .9s cubic-bezier(.2,.7,.3,1); transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border:2px solid var(--gold); border-radius:16px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:.6rem; padding:1rem; text-align:center;
+}
+.face.back{
+  background:
+    radial-gradient(circle at 50% 38%, rgba(232,207,122,.22), transparent 55%),
+    repeating-linear-gradient(45deg, #0d1838 0 14px, #101f4d 14px 28px);
+  color:var(--gold2);
+}
+.face.front{background:linear-gradient(180deg,#16265c,#0b1533); transform:rotateY(180deg)}
+.face .big-sym{font-size:3.4rem; color:var(--gold2); line-height:1}
+.face .card-name{font-family:"Cormorant Garamond",serif; font-size:1.5rem; font-weight:700; color:#fff}
+.face .card-sub{color:var(--muted); font-size:.9rem}
+.face .back-mark{font-family:"Cormorant Garamond",serif; font-size:2rem; letter-spacing:.2em}
+@media (prefers-reduced-motion: reduce){
+  .flip-inner{transition:none}
+  html{scroll-behavior:auto}
+}
+footer.site{border-top:1px solid var(--line); padding:1.6rem 0 2.2rem; color:var(--muted); font-size:.92rem}
+footer.site .cols{display:grid; gap:1rem; grid-template-columns:1fr}
+@media(min-width:760px){ footer.site .cols{grid-template-columns:2fr 1fr 1fr} }
+footer.site h4{color:var(--gold2); font-size:1.05rem; font-family:"Inter",sans-serif; font-weight:700}
+footer.site ul{list-style:none; margin:0; padding:0}
+footer.site li{margin:.3rem 0}
+.note{font-size:.88rem; color:var(--muted)}
+.empty{padding:1.2rem; border:1px dashed var(--line); border-radius:var(--radius); color:var(--muted); text-align:center}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">A</div>
+      <div>
+        <div class="name">Angelus Niger</div>
+        <div class="tag">Angeologia · Tarologia</div>
+      </div>
+    </div>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#inicio" data-route="inicio">Início</a>
+      <a href="#angeologia" data-route="angeologia">Angeologia</a>
+      <a href="#hierarquia" data-route="hierarquia">Hierarquia Angelical</a>
+      <a href="#anjos" data-route="anjos">Os 72 Anjos</a>
+      <a href="#meu-anjo" data-route="meu-anjo">Descubra o seu Anjo</a>
+      <a href="#tarologia" data-route="tarologia">Tarologia</a>
+      <a href="#maiores" data-route="maiores">Arcanos Maiores</a>
+      <a href="#menores" data-route="menores">Arcanos Menores</a>
+      <a href="#sua-carta" data-route="sua-carta">Sua Carta</a>
+      <a href="#cursos" data-route="cursos">Cursos e Produtos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap">
+
+<!-- ============ INÍCIO ============ -->
+<section class="page" id="inicio" aria-labelledby="inicio-t">
+  <div class="hero">
+    <p class="kicker">Bem-vindo · Welcome · Bienvenido</p>
+    <h1 id="inicio-t" tabindex="-1">Angelus Niger</h1>
+    <p class="sub">Um portal de estudo sobre os anjos e sobre o tarô: a tradição dos 72 anjos da Cabala, a hierarquia angelical e os 78 arcanos, reunidos para quem busca conhecimento, reflexão e caminho.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <p>
+      <a class="btn" href="#meu-anjo">Descubra o seu Anjo</a>
+      <a class="btn ghost" href="#sua-carta">Tire a sua carta</a>
+    </p>
+  </div>
+
+  <div class="grid two">
+    <a class="card vitrine" href="#angeologia">
+      <div class="glyph" aria-hidden="true">✦</div>
+      <h3>Angeologia</h3>
+      <p>A origem do estudo dos anjos, os textos judaico-cristãos e bíblicos, as 9 categorias angelicais e os 72 anjos da Cabala — com a consulta do anjo regente pela sua data de nascimento.</p>
+      <p><strong>Explorar a Angeologia →</strong></p>
+    </a>
+    <a class="card vitrine" href="#tarologia">
+      <div class="glyph" aria-hidden="true">☽</div>
+      <h3>Tarologia</h3>
+      <p>A origem do tarô, os 22 Arcanos Maiores e os 56 Arcanos Menores com seus significados — e o sorteio interativo da sua carta, para reflexão e autoconhecimento.</p>
+      <p><strong>Explorar a Tarologia →</strong></p>
+    </a>
+  </div>
+
+  <div class="grid two" style="margin-top:1rem">
+    <article class="card" aria-labelledby="anjo-dia-t">
+      <h3 id="anjo-dia-t">Anjo do dia</h3>
+      <div id="anjo-dia"><p>Carregando o anjo regente de hoje…</p></div>
+      <p><a href="#anjos">Ver os 72 anjos</a> · <a href="#meu-anjo">Descobrir o meu anjo</a></p>
+    </article>
+    <article class="card" aria-labelledby="carta-dia-t">
+      <h3 id="carta-dia-t">Carta do dia</h3>
+      <div id="carta-dia"><p>Carregando a carta de hoje…</p></div>
+      <p><a href="#sua-carta">Tirar outra carta</a> · <a href="#maiores">Conhecer os arcanos</a></p>
+    </article>
+  </div>
+
+  <div class="prose" style="margin-top:2rem">
+    <h2>Sobre este portal</h2>
+    <p>O Angelus Niger reúne, em linguagem clara, dois caminhos de estudo que atravessam séculos: a <strong>angeologia</strong>, que investiga os anjos nas tradições judaica, cristã e cabalística, e a <strong>tarologia</strong>, que lê o tarô como linguagem simbólica de autoconhecimento. O conteúdo resulta de pesquisa em diversas fontes e é apresentado com finalidade informativa e de estudo — sem cunho religioso confessional, mas com respeito às tradições que o originaram.</p>
+    <p>Comece pela <a href="#angeologia">origem da angeologia</a>, conheça a <a href="#hierarquia">hierarquia angelical</a> ou vá direto ao que a maioria procura: <a href="#meu-anjo">descobrir o anjo regente da sua data de nascimento</a> e <a href="#sua-carta">tirar a sua carta</a>.</p>
+  </div>
+</section>
+
+<!-- ============ ANGEOLOGIA ============ -->
+<section class="page" id="angeologia" aria-labelledby="angeologia-t">
+  <div class="prose">
+    <h1 id="angeologia-t" tabindex="-1">Angeologia</h1>
+    <p class="lead">A angeologia é o estudo dos anjos: sua natureza, suas funções e o lugar que ocupam nas tradições espirituais da humanidade.</p>
+
+    <h2>Origem do estudo</h2>
+    <p>Desde os registros mais antigos, os anjos fascinam a humanidade. Eles aparecem como mensageiros entre o céu e a terra, guardiões de pessoas e de lugares, e testemunhas dos grandes momentos da história sagrada. Estudar os anjos é, em certo sentido, estudar a maneira como diferentes culturas imaginaram a ponte entre o visível e o invisível.</p>
+    <p>O estudo sistemático dos anjos atravessa a teologia judaica e cristã, a filosofia antiga e a tradição cabalística. Embora a angeologia enfrente dificuldades próprias — pois trata de seres que escapam à comprovação empírica —, ela permanece viva como campo de reflexão: a todo momento, relatos, textos e experiências pessoais fazem referência à presença desses seres.</p>
+    <p>Este portal não tem cunho religioso confessional, e sim informativo. Ainda assim, é impossível tratar do tema sem mencionar os textos bíblicos e judaico-cristãos, pois é neles — e nas tradições que deles nasceram — que os anjos nos são apresentados de forma mais completa.</p>
+
+    <h2>Introdução: o que é um anjo?</h2>
+    <p>A palavra <strong>anjo</strong> vem do grego <em>ángelos</em>, que significa <strong>mensageiro</strong> — tradução do hebraico <em>mal'akh</em>, com o mesmo sentido. Antes de ser uma figura alada, o anjo é, portanto, um enviado: alguém que carrega uma mensagem e cumpre uma missão.</p>
+    <p>A iconografia ocidental consolidou a imagem que conhecemos: figura humana de feições serenas, asas, vestes luminosas e, por vezes, uma auréola de luz. Mas as descrições mais antigas são bem mais variadas — os querubins do profeta Ezequiel, por exemplo, têm múltiplas faces e rodas cobertas de olhos. A arte simplificou; os textos, nem sempre.</p>
+    <p>Na tradição sistematizada por Pseudo-Dionísio, o Areopagita (século V–VI), os anjos se organizam em <strong>nove categorias</strong>, agrupadas em três tríades — da mais próxima da fonte divina à mais próxima da humanidade. Você encontra cada coro detalhado na página da <a href="#hierarquia">Hierarquia Angelical</a>.</p>
+
+    <h2>Textos judaico-cristãos e bíblicos</h2>
+    <p>A Bíblia menciona anjos do primeiro ao último livro. No Gênesis, um querubim guarda a entrada do Éden, e Jacó sonha com uma escada por onde anjos sobem e descem entre a terra e o céu. É também no Gênesis que aparecem os anjos que visitam Abraão e anunciam o nascimento de Isaac.</p>
+    <p>No Êxodo, o anjo de Deus conduz o povo de Israel e se coloca entre os israelitas e o exército do Egito na travessia do Mar Vermelho — episódio do qual a tradição cabalística extrai os nomes dos <a href="#anjos">72 anjos</a>. Nos profetas, Isaías contempla os serafins de seis asas, e Daniel recebe a visita de Gabriel, que lhe explica as visões.</p>
+    <p>No Novo Testamento, Gabriel anuncia a Maria o nascimento de Jesus; anjos aparecem aos pastores, confortam Jesus no Getsêmani e anunciam a ressurreição às mulheres no túmulo vazio. Miguel é apresentado como o grande príncipe que luta pelo povo de Deus, e Rafael, no livro de Tobias, acompanha e cura o jovem viajante.</p>
+    <blockquote><p>“Não são todos eles espíritos ministradores, enviados para servir aos que hão de herdar a salvação?” — Carta aos Hebreus 1:14</p></blockquote>
+    <p>Fora do cânone, a literatura judaica do período intertestamentário — como o Livro de Enoque — desenvolveu angelologias ricas, com nomes, funções e hierarquias. É dessa confluência de fontes que nasceram, séculos depois, as listas de anjos que estudamos até hoje.</p>
+
+    <h2>Os 72 anjos da Cabala</h2>
+    <p>Entre todas as listas, a mais conhecida é a dos <strong>72 anjos do Shem HaMephorash</strong>. Segundo a tradição cabalística, três versículos do Êxodo (14:19-21) possuem, em hebraico, exatamente 72 letras cada um. Dispostos um sobre o outro e lidos em colunas, eles formam 72 combinações de três letras; acrescidas dos sufixos <em>-el</em> ou <em>-iah</em> — nomes de Deus —, nascem os nomes dos 72 anjos, de Vehuiah a Mumiah.</p>
+    <p>Cada anjo pertence a um dos nove coros angelicais e exerce duas regências: rege um período de cinco dias do ano, a partir de 21 de março (o anjo do corpo), e também cinco datas espalhadas pelo ano (o anjo do coração). É por essas duas tabelas que se encontram os anjos regentes de uma data de nascimento. Conheça todos eles na página <a href="#anjos">Os 72 Anjos</a> ou descubra os seus em <a href="#meu-anjo">Descubra o seu Anjo</a>.</p>
+  </div>
+</section>
+
+<!-- ============ HIERARQUIA ============ -->
+<section class="page" id="hierarquia" aria-labelledby="hierarquia-t">
+  <h1 id="hierarquia-t" tabindex="-1">Hierarquia Angelical</h1>
+  <div class="prose">
+    <p class="lead">Nove coros, três tríades: a ordem clássica dos anjos, da contemplação mais alta ao serviço mais próximo da humanidade.</p>
+    <p>A hierarquia angelical clássica foi sistematizada por Pseudo-Dionísio, o Areopagita, na obra <em>A Hierarquia Celeste</em>. Nela, os anjos se distribuem em três tríades. A <strong>primeira tríade</strong> — Serafins, Querubins e Tronos — vive em contemplação direta da fonte divina. A <strong>segunda</strong> — Dominações, Potestades e Virtudes — governa e ordena o cosmos. A <strong>terceira</strong> — Principados, Arcanjos e Anjos — atua junto às nações, às comunidades e a cada pessoa.</p>
+    <p>Na tradição dos 72 anjos da Cabala, cada coro reúne oito anjos e é presidido por um arcanjo regente. Abaixo, os nove coros com suas características e os anjos que os compõem.</p>
+  </div>
+  <div class="triade"><h2>Primeira tríade — a contemplação</h2><p class="note">Serafins, Querubins e Tronos vivem voltados diretamente à fonte divina: amor que arde, sabedoria que guarda e compreensão que dá forma.</p><div class="choir-grid">
+<article class="card choir"><h3>Serafins</h3><p class="arch">Arcanjo regente: Metatron · Vontade e amor que iniciam</p><p>Os Serafins são descritos como os mais próximos da fonte divina — o coro do ardor. Na tradição dos 72 anjos, seus oito nomes carregam impulso de começo: vontade, amor, proteção e a coragem de dar o primeiro passo.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Vehuiah</a>, <a href="#anjos">Jeliel</a>, <a href="#anjos">Sitael</a>, <a href="#anjos">Elemiah</a>, <a href="#anjos">Mahasiah</a>, <a href="#anjos">Lelahel</a>, <a href="#anjos">Achaiah</a>, <a href="#anjos">Cahetel</a>.</p></article>
+<article class="card choir"><h3>Querubins</h3><p class="arch">Arcanjo regente: Raziel · Sabedoria e verdade</p><p>Os Querubins guardam o conhecimento. Seus anjos falam de perdão, verdade e da capacidade de enxergar além da aparência — sabedoria que protege e renova.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Haziel</a>, <a href="#anjos">Aladiah</a>, <a href="#anjos">Lauviah</a>, <a href="#anjos">Hahaiah</a>, <a href="#anjos">Iezalel</a>, <a href="#anjos">Mebahel</a>, <a href="#anjos">Hariel</a>, <a href="#anjos">Hakamiah</a>.</p></article>
+<article class="card choir"><h3>Tronos</h3><p class="arch">Arcanjo regente: Tsafkiel · Compreensão e forma</p><p>Os Tronos representam a compreensão que dá forma ao mundo. Seus anjos ajudam a entender, estudar e permanecer protegido, com memória, intuição e justiça.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Lauviah</a>, <a href="#anjos">Caliel</a>, <a href="#anjos">Leuviah</a>, <a href="#anjos">Pahaliah</a>, <a href="#anjos">Nelchael</a>, <a href="#anjos">Ieiaiel</a>, <a href="#anjos">Melahel</a>, <a href="#anjos">Hahuiah</a>.</p></article>
+</div></div>
+<div class="triade"><h2>Segunda tríade — o governo</h2><p class="note">Dominações, Potestades e Virtudes ordenam e sustentam o cosmos: governo generoso, força com limites e equilíbrio que cura.</p><div class="choir-grid">
+<article class="card choir"><h3>Dominações</h3><p class="arch">Arcanjo regente: Tsadkiel · Ordem generosa</p><p>As Dominações governam com generosidade e ordem justa. Seus anjos distribuem sabedoria, saúde e abundância, com discrição, prudência e boa palavra.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Nith-Haiah</a>, <a href="#anjos">Haaiah</a>, <a href="#anjos">Ierathel</a>, <a href="#anjos">Seehiah</a>, <a href="#anjos">Reiiel</a>, <a href="#anjos">Omael</a>, <a href="#anjos">Lecabel</a>, <a href="#anjos">Vasariah</a>.</p></article>
+<article class="card choir"><h3>Potestades</h3><p class="arch">Arcanjo regente: Camael · Força e limites</p><p>As Potestades são o coro da força e dos limites saudáveis. Seus anjos trazem disciplina, coragem e a capacidade de reconciliar e romper círculos viciosos.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Iehuiah</a>, <a href="#anjos">Lehahiah</a>, <a href="#anjos">Chavakiah</a>, <a href="#anjos">Menadel</a>, <a href="#anjos">Aniel</a>, <a href="#anjos">Haamiah</a>, <a href="#anjos">Rehael</a>, <a href="#anjos">Ieiazel</a>.</p></article>
+<article class="card choir"><h3>Virtudes</h3><p class="arch">Arcanjo regente: Rafael · Equilíbrio e cura</p><p>As Virtudes unem propósito, saúde e harmonia. Seus anjos falam de missão, motivação e cura — a energia que sustenta o caminho com equilíbrio.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Hahahel</a>, <a href="#anjos">Mikael</a>, <a href="#anjos">Veuliah</a>, <a href="#anjos">Ielahiah</a>, <a href="#anjos">Sealiah</a>, <a href="#anjos">Ariel</a>, <a href="#anjos">Asaliah</a>, <a href="#anjos">Mihael</a>.</p></article>
+</div></div>
+<div class="triade"><h2>Terceira tríade — o serviço</h2><p class="note">Principados, Arcanjos e Anjos atuam junto às nações, às comunidades e a cada pessoa: elevação, palavra e cuidado próximo.</p><div class="choir-grid">
+<article class="card choir"><h3>Principados</h3><p class="arch">Arcanjo regente: Haniel · Vitória e beleza</p><p>Os Principados elevam e inspiram. Seus anjos favorecem eloquência, boa fortuna, estudo e a elevação do espírito com generosidade.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Vehuel</a>, <a href="#anjos">Daniel</a>, <a href="#anjos">Hahasiah</a>, <a href="#anjos">Imamiah</a>, <a href="#anjos">Nanael</a>, <a href="#anjos">Nithael</a>, <a href="#anjos">Mebahiah</a>, <a href="#anjos">Poiel</a>.</p></article>
+<article class="card choir"><h3>Arcanjos</h3><p class="arch">Arcanjo regente: Miguel · Conhecimento e palavra</p><p>Os Arcanjos são os mensageiros do conhecimento e da palavra. Seus anjos trazem discernimento, estudo, inspiração e proteção na adversidade.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Nemamiah</a>, <a href="#anjos">Ieialel</a>, <a href="#anjos">Harahel</a>, <a href="#anjos">Mizrael</a>, <a href="#anjos">Umabel</a>, <a href="#anjos">Iahhel</a>, <a href="#anjos">Anauel</a>, <a href="#anjos">Mehiel</a>.</p></article>
+<article class="card choir"><h3>Anjos</h3><p class="arch">Arcanjo regente: Gabriel · Sonhos, saúde e ciclos</p><p>Os Anjos são o coro mais próximo do mundo material. Seus nomes guardam os sonhos, a saúde e a virada dos ciclos — do fim sereno ao recomeço.</p><p class="note"><strong>Anjos deste coro:</strong> <a href="#anjos">Damabiah</a>, <a href="#anjos">Manakel</a>, <a href="#anjos">Eiael</a>, <a href="#anjos">Habuhiah</a>, <a href="#anjos">Rochel</a>, <a href="#anjos">Iabamiah</a>, <a href="#anjos">Haiaiel</a>, <a href="#anjos">Mumiah</a>.</p></article>
+</div></div>
+  <div class="prose">
+    <h2>Para continuar</h2>
+    <p>Conheça cada anjo em detalhe na página <a href="#anjos">Os 72 Anjos</a> ou descubra qual deles rege a sua data de nascimento em <a href="#meu-anjo">Descubra o seu Anjo</a>.</p>
+  </div>
+</section>
+
+<!-- ============ 72 ANJOS ============ -->
+<section class="page" id="anjos" aria-labelledby="anjos-t">
+  <h1 id="anjos-t" tabindex="-1">Os 72 Anjos da Cabala</h1>
+  <div class="prose">
+    <p class="lead">Do primeiro, Vehuiah, ao último, Mumiah: os 72 anjos do Shem HaMephorash, com coro, as duas regências (período do corpo e datas do coração), salmo associado e virtude principal.</p>
+    <p>Cada anjo rege cinco dias consecutivos do ano, em ciclo que começa em 21 de março. Toque em um anjo para ver seus detalhes, ou busque pelo nome e filtre pelo coro. Para saber qual anjo rege o seu nascimento, use a consulta <a href="#meu-anjo">Descubra o seu Anjo</a>.</p>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="angel-search">Buscar anjo pelo nome</label>
+      <input type="search" id="angel-search" placeholder="Ex.: Elemiah" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="angel-choir">Filtrar por coro</label>
+      <select id="angel-choir">
+        <option value="">Todos os coros</option>
+        <option value="0">Serafins</option>
+<option value="1">Querubins</option>
+<option value="2">Tronos</option>
+<option value="3">Dominações</option>
+<option value="4">Potestades</option>
+<option value="5">Virtudes</option>
+<option value="6">Principados</option>
+<option value="7">Arcanjos</option>
+<option value="8">Anjos</option>
+      </select>
+    </div>
+  </div>
+  <p class="note" id="angel-count" aria-live="polite"></p>
+  <div class="grid cards" id="angel-grid"></div>
+  <div class="empty" id="angel-empty" hidden>Nenhum anjo encontrado com esse critério. Tente outro nome ou limpe o filtro.</div>
+  <p class="note" style="margin-top:1rem">Regências conforme as tabelas tradicionais: períodos consecutivos de cinco dias a partir de 21 de março (anjo do corpo) e cinco datas por anjo a partir de 20 de março (anjo do coração), com os cinco dias dos gênios da humanidade fora do ciclo; salmos conforme a tabela tradicional dos anjos cabalísticos (numeração hebraica dos Salmos). As descrições são textos de estudo deste portal, a partir das atribuições tradicionais de cada anjo.</p>
+  <p class="note"><strong>Fontes e tradição:</strong> este portal segue a tabela consolidada por Robert Ambelain para os coros, os arcanjos regentes e os salmos — citados na numeração hebraica, com a equivalência para as Bíblias católicas (Vulgata) indicada em cada anjo —, os períodos zodiacais a partir de 21 de março para o anjo do corpo e a tabela brasileira das cinco datas para o anjo do coração, cuja origem remonta ao calendário de Lazare Lenain (1823). Outras tabelas podem diferir em um dia, numa grafia ou no número de um versículo: são variantes da mesma tradição, e aqui declaramos a referência adotada.</p>
+</section>
+
+<!-- ============ DESCUBRA O SEU ANJO ============ -->
+<section class="page" id="meu-anjo" aria-labelledby="meu-anjo-t">
+  <h1 id="meu-anjo-t" tabindex="-1">Descubra o seu Anjo</h1>
+  <div class="prose">
+    <p class="lead">Informe a sua data de nascimento e descubra os seus dois anjos regentes: o do corpo, pelo período, e o do coração, pela data exata.</p>
+    <p>Na tradição dos 72 anjos, o ano é dividido em 72 períodos de cinco dias, começando em 21 de março com Vehuiah e fechando com Mumiah às vésperas do novo ciclo. O anjo do período em que você nasceu é considerado o seu anjo regente — aquele cujas virtudes a tradição associa ao seu caminho.</p>
+    <p>A consulta é feita no seu próprio navegador: a data informada não é enviada nem armazenada.</p>
+  </div>
+  <form id="angel-form" class="toolbar" novalidate>
+    <div class="field">
+      <label for="birth-date">Data de nascimento</label>
+      <input type="date" id="birth-date" required>
+    </div>
+    <button class="btn" type="submit">Descobrir meu anjo</button>
+  </form>
+  <p class="note" id="angel-error" role="alert" hidden></p>
+  <div class="result" id="angel-result" aria-live="polite"></div>
+  <div class="prose" style="margin-top:1.6rem">
+    <h2>Como a consulta funciona</h2>
+    <p>A tradição trabalha com duas regências. O <strong>anjo do corpo</strong> vem dos períodos consecutivos: Vehuiah rege de 21 a 25 de março, Jeliel de 26 a 30 de março, e assim por diante, coro a coro, até Mumiah, que fecha o ciclo em março do ano seguinte. Como o ano tem 365 dias e 72 períodos de 5 dias somam 360, alguns períodos têm seis dias — a tabela tradicional já distribui esses dias ao longo do ano. Quem nasceu em 29 de fevereiro pertence ao período de Habuhiah; quem nasceu em 21 de março abre o ciclo com Vehuiah.</p>
+    <p>O <strong>anjo do coração</strong> vem da data exata: cada anjo rege cinco datas espalhadas pelo ano, a cada 73 dias, a partir de 20 de março — Vehuiah em 20 de março, 1º de junho, 13 de agosto, 25 de outubro e 6 de janeiro; Jeliel no dia seguinte, e assim por diante. Cinco dias do ano (5 de janeiro, 19 de março, 31 de maio, 12 de agosto e 24 de outubro) não pertencem a um anjo específico: são os dias dos gênios da humanidade. A calculadora mostra as duas regências — o corpo fala do período e da constituição; o coração, da vida interior.</p>
+    <p>Depois de descobrir o seu anjo, conheça os demais na página <a href="#anjos">Os 72 Anjos</a> e entenda o coro ao qual ele pertence na <a href="#hierarquia">Hierarquia Angelical</a>.</p>
+  </div>
+</section>
+
+<!-- ============ TAROLOGIA ============ -->
+<section class="page" id="tarologia" aria-labelledby="tarologia-t">
+  <div class="prose">
+    <h1 id="tarologia-t" tabindex="-1">Tarologia</h1>
+    <p class="lead">O tarô é uma linguagem de imagens: 78 cartas que, combinadas, contam histórias sobre a vida, as escolhas e os caminhos de quem consulta.</p>
+
+    <h2>Origem do tarô</h2>
+    <p>As cartas de tarô surgiram na Itália do século XV, nas cortes de Milão e Ferrara, como um jogo de cartas chamado <em>tarocchi</em>. Ao baralho comum da época acrescentaram-se 21 cartas de triunfo e o Louco — imagens alegóricas que retratavam a sociedade e a condição humana: o Imperador, a Papisa, a Morte, a Roda da Fortuna, o Mundo.</p>
+    <p>Séculos depois, no século XVIII, estudiosos franceses passaram a ler nessas imagens um saber simbólico mais antigo, ligando o tarô à Cabala, à astrologia e às tradições herméticas. Nasceu aí o uso oracular e de autoconhecimento que conhecemos hoje: as cartas como espelho de arquétipos, e não como sentença sobre o futuro.</p>
+    <p>Neste portal, o tarô é tratado como instrumento de <strong>reflexão e autoconhecimento</strong>: cada carta oferece um ângulo para olhar uma situação, uma pergunta para fazer a si mesmo e um conselho prático. A decisão, sempre, é de quem consulta.</p>
+
+    <h2>Como o baralho se organiza</h2>
+    <p>O tarô tem <strong>78 cartas</strong>. Os <strong>22 Arcanos Maiores</strong> — do Louco ao Mundo — representam as grandes lições e viradas da vida. Os <strong>56 Arcanos Menores</strong> se dividem em quatro naipes, que falam do cotidiano: <strong>Paus</strong> (ação e energia), <strong>Copas</strong> (emoções e afeto), <strong>Espadas</strong> (mente e desafios) e <strong>Ouros</strong> (matéria e trabalho).</p>
+    <p>Explore os <a href="#maiores">Arcanos Maiores</a> e os <a href="#menores">Arcanos Menores</a> com seus significados, ou tire agora a <a href="#sua-carta">sua carta</a> para uma reflexão do momento.</p>
+  </div>
+</section>
+
+<!-- ============ ARCANOS MAIORES ============ -->
+<section class="page" id="maiores" aria-labelledby="maiores-t">
+  <h1 id="maiores-t" tabindex="-1">Arcanos Maiores</h1>
+  <div class="prose">
+    <p class="lead">As 22 cartas das grandes lições: a jornada do Louco ao Mundo.</p>
+    <p>Toque em uma carta para ver seu significado e um conselho prático. Para uma leitura do momento, tire a <a href="#sua-carta">sua carta</a>.</p>
+  </div>
+  <div class="grid cards" id="major-grid"></div>
+</section>
+
+<!-- ============ ARCANOS MENORES ============ -->
+<section class="page" id="menores" aria-labelledby="menores-t">
+  <h1 id="menores-t" tabindex="-1">Arcanos Menores</h1>
+  <div class="prose">
+    <p class="lead">As 56 cartas do cotidiano, em quatro naipes: Paus, Copas, Espadas e Ouros.</p>
+    <p>Escolha um naipe e toque em uma carta para ver seu significado.</p>
+  </div>
+  <div class="tabs" id="suit-tabs" role="group" aria-label="Escolher naipe"></div>
+  <p class="note" id="suit-theme" aria-live="polite"></p>
+  <div class="grid cards" id="minor-grid"></div>
+</section>
+
+<!-- ============ SUA CARTA ============ -->
+<section class="page" id="sua-carta" aria-labelledby="sua-carta-t">
+  <h1 id="sua-carta-t" tabindex="-1">Sua Carta</h1>
+  <div class="prose">
+    <p class="lead">Respire, pense em uma pergunta ou simplesmente no seu momento, e tire uma carta dos 78 arcanos.</p>
+    <p>A carta sorteada é um convite à reflexão — um ângulo novo para olhar a situação, não uma sentença. Leia o significado, o conselho e pergunte a si mesmo o que aquilo ilumina na sua vida agora.</p>
+  </div>
+  <div class="flip-wrap">
+    <div class="flip" id="flip">
+      <div class="flip-inner">
+        <div class="face back" aria-hidden="true">
+          <div class="back-mark">A · N</div>
+          <div>Angelus Niger</div>
+        </div>
+        <div class="face front" id="flip-front">
+          <div class="big-sym" id="flip-sym">✦</div>
+          <div class="card-name" id="flip-name">Sua carta</div>
+          <div class="card-sub" id="flip-sub"></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="draw-btn" type="button">Tirar uma carta</button>
+  </div>
+  <div class="result" id="draw-result" aria-live="polite"></div>
+  <div class="prose" style="margin-top:1.6rem">
+    <h2>Como ler a sua carta</h2>
+    <p>Leia primeiro as palavras-chave e deixe a imagem falar: o que ela desperta em você? Depois, leia o significado e o conselho, relacionando-os à sua pergunta. Se a carta parecer não fazer sentido, anote-a e volte a ela em alguns dias — o tarô costuma revelar seu recado com o tempo. Para aprofundar, conheça os <a href="#maiores">Arcanos Maiores</a> e os <a href="#menores">Arcanos Menores</a>.</p>
+  </div>
+</section>
+
+<!-- ============ CURSOS ============ -->
+<section class="page" id="cursos" aria-labelledby="cursos-t">
+  <h1 id="cursos-t" tabindex="-1">Cursos e Produtos</h1>
+  <div class="prose">
+    <p class="lead">Materiais de estudo sobre angeologia e tarologia, para quem quer ir além da leitura.</p>
+    <p>Estamos preparando uma linha de cursos e produtos dedicados ao estudo dos anjos e do tarô: formações introdutórias sobre os 72 anjos da Cabala, a hierarquia angelical e a leitura dos arcanos, além de materiais de apoio para estudo e prática reflexiva.</p>
+    <p>Enquanto a loja não abre, o melhor caminho é começar pelo conteúdo gratuito deste portal: descubra o <a href="#meu-anjo">seu anjo regente</a>, estude os <a href="#anjos">72 anjos</a> e conheça os <a href="#maiores">arcanos</a>. Assim que os cursos forem lançados, eles serão anunciados aqui, nesta página.</p>
+    <h2>O que vem por aí</h2>
+    <p><strong>Angeologia essencial</strong> — a origem do estudo dos anjos, os textos bíblicos e judaico-cristãos e a hierarquia angelical explicada passo a passo.</p>
+    <p><strong>Os 72 anjos da Cabala</strong> — o Shem HaMephorash, os coros, os salmos e como trabalhar com o anjo regente da sua data de nascimento.</p>
+    <p><strong>Tarô para autoconhecimento</strong> — os 78 arcanos, leituras simples e o uso do tarô como ferramenta de reflexão e decisão.</p>
+    <p>Volte em breve: esta página será o ponto de partida para os lançamentos. Enquanto isso, tire a <a href="#sua-carta">sua carta</a> e continue estudando.</p>
+  </div>
+</section>
+
+<!-- ============ PRIVACIDADE ============ -->
+<section class="page" id="privacidade" aria-labelledby="privacidade-t">
+  <div class="prose">
+    <h1 id="privacidade-t" tabindex="-1">Política de Privacidade</h1>
+    <p class="lead">Como o Angelus Niger trata os seus dados, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+
+    <h2>1. Quem é o responsável</h2>
+    <p>O controlador dos dados pessoais tratados neste site é o portal <strong>Angelus Niger — Angeologia e Tarologia</strong> (www.angelusniger.com), responsável pelas decisões sobre o tratamento de dados descrito nesta política.</p>
+
+    <h2>2. Quais dados são tratados</h2>
+    <p>Este site foi construído para funcionar com o mínimo de dados possível:</p>
+    <p><strong>Consulta “Descubra o seu Anjo”:</strong> a data de nascimento informada é processada exclusivamente no navegador do visitante, para calcular o anjo regente. Ela não é enviada a servidores, não é armazenada e não é compartilhada.</p>
+    <p><strong>Sorteio “Sua Carta”:</strong> realizado localmente, no navegador, sem coleta de dados pessoais.</p>
+    <p><strong>Dados de navegação:</strong> como qualquer site, o serviço de hospedagem pode registrar dados técnicos de acesso (endereço IP, tipo de navegador, páginas visitadas e horário), necessários para segurança, funcionamento e estatísticas agregadas de visitação.</p>
+    <p><strong>Comunicações voluntárias:</strong> se você entrar em contato com o portal por seus canais oficiais, os dados que você enviar (como nome e e-mail) serão usados apenas para responder à sua mensagem.</p>
+
+    <h2>3. Finalidades do tratamento</h2>
+    <p>Os dados são tratados para: (a) permitir o funcionamento das consultas interativas do site; (b) garantir a segurança e a estabilidade da navegação; (c) produzir estatísticas agregadas e anônimas de acesso; e (d) responder a mensagens enviadas voluntariamente pelos visitantes.</p>
+
+    <h2>4. Compartilhamento</h2>
+    <p>O Angelus Niger não vende nem compartilha dados pessoais com terceiros para fins de marketing. Dados técnicos de navegação podem ser tratados pelo provedor de hospedagem do site, estritamente para as finalidades acima. As fontes tipográficas são carregadas do serviço Google Fonts, que pode registrar o endereço IP do visitante ao entregar os arquivos de fonte, conforme a política do próprio serviço.</p>
+
+    <h2>5. Cookies</h2>
+    <p>Este site não utiliza cookies de rastreamento ou publicidade. Eventuais cookies estritamente técnicos podem ser definidos pelo serviço de hospedagem para o funcionamento básico das páginas.</p>
+
+    <h2>6. Segurança e retenção</h2>
+    <p>São adotadas medidas técnicas razoáveis para proteger os dados tratados. Registros técnicos de acesso são mantidos pelo período necessário às finalidades de segurança e estatística e, depois, eliminados ou anonimizados. Mensagens enviadas voluntariamente são mantidas apenas pelo tempo necessário ao atendimento.</p>
+
+    <h2>7. Seus direitos</h2>
+    <p>Nos termos da LGPD, você pode solicitar, a qualquer momento: confirmação da existência de tratamento; acesso aos seus dados; correção de dados incompletos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários; portabilidade; eliminação dos dados tratados com consentimento; e informações sobre compartilhamentos. Para exercer esses direitos, utilize os canais oficiais de contato do Angelus Niger.</p>
+
+    <h2>8. Alterações desta política</h2>
+    <p>Esta política pode ser atualizada para refletir mudanças no site ou na legislação. A versão vigente estará sempre publicada nesta página, com a data da última atualização indicada abaixo.</p>
+
+    <p class="note">Última atualização: 21 de dezembro de 2026.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <h4>Angelus Niger</h4>
+      <p>Portal de Angeologia e Tarologia. Conteúdo de estudo e reflexão sobre os anjos e o tarô, reunido a partir de fontes tradicionais e apresentado com finalidade informativa.</p>
+      <p>© <span id="year">2026</span> Angelus Niger. Textos e organização deste portal reservados.</p>
+      <p>▶ <a href="https://www.youtube.com/@CanalAngelus" target="_blank" rel="noopener">Canal no YouTube — @CanalAngelus</a></p>
+    </div>
+    <div>
+      <h4>Angeologia</h4>
+      <ul>
+        <li><a href="#angeologia">Origem e introdução</a></li>
+        <li><a href="#hierarquia">Hierarquia Angelical</a></li>
+        <li><a href="#anjos">Os 72 Anjos</a></li>
+        <li><a href="#meu-anjo">Descubra o seu Anjo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Tarologia</h4>
+      <ul>
+        <li><a href="#tarologia">Origem do tarô</a></li>
+        <li><a href="#maiores">Arcanos Maiores</a></li>
+        <li><a href="#menores">Arcanos Menores</a></li>
+        <li><a href="#sua-carta">Sua Carta</a></li>
+        <li><a href="#cursos">Cursos e Produtos</a></li>
+        <li><a href="#privacidade">Política de Privacidade</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dlg-body">
+    <h3 id="detail-title"></h3>
+    <div id="detail-content"></div>
+    <button class="btn dlg-close" id="detail-close" type="button">Fechar</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+document.documentElement.classList.add("js");
+
+const ANGELS = [{"n": 1, "nome": "Vehuiah", "coro": 0, "ini": 321, "fim": 325, "salmo": "Salmo 3:3", "salmoCat": null, "virtude": "Vontade, iniciativa e novos começos", "desc": "A chama do primeiro passo: desperta a vontade de começar e sustenta quem enfrenta o difícil com coragem.", "datas": [[1, 6], [3, 20], [6, 1], [8, 13], [10, 25]]}, {"n": 2, "nome": "Jeliel", "coro": 0, "ini": 326, "fim": 330, "salmo": "Salmo 22:19", "salmoCat": "Salmo 21", "virtude": "Amor, lealdade e harmonia entre parceiros", "desc": "Guardião dos vínculos: favorece o amor fiel, a reconciliação e a paz dentro de casa.", "datas": [[1, 7], [3, 21], [6, 2], [8, 14], [10, 26]]}, {"n": 3, "nome": "Sitael", "coro": 0, "ini": 331, "fim": 404, "salmo": "Salmo 91:2", "salmoCat": "Salmo 90", "virtude": "Proteção nas dificuldades e força para construir", "desc": "Escudo em tempos duros: protege contra adversidades e dá força para construir com justiça.", "datas": [[1, 8], [3, 22], [6, 3], [8, 15], [10, 27]]}, {"n": 4, "nome": "Elemiah", "coro": 0, "ini": 405, "fim": 409, "salmo": "Salmo 6:4", "salmoCat": null, "virtude": "Direção segura, viagens e sucesso na carreira", "desc": "Luz no caminho: orienta decisões, protege em viagens e ajuda a encontrar a direção certa na carreira.", "datas": [[1, 9], [3, 23], [6, 4], [8, 16], [10, 28]]}, {"n": 5, "nome": "Mahasiah", "coro": 0, "ini": 410, "fim": 415, "salmo": "Salmo 34:4", "salmoCat": "Salmo 33", "virtude": "Paz interior, aprendizado e harmonia", "desc": "Mestre da retidão: inspira aprendizado, paz interior e a correção serena dos próprios erros.", "datas": [[1, 10], [3, 24], [6, 5], [8, 17], [10, 29]]}, {"n": 6, "nome": "Lelahel", "coro": 0, "ini": 416, "fim": 420, "salmo": "Salmo 9:11", "salmoCat": null, "virtude": "Luz, cura e talento artístico", "desc": "Luz que cura: desperta talentos artísticos, saúde e o brilho de quem se expressa com verdade.", "datas": [[1, 11], [3, 25], [6, 6], [8, 18], [10, 30]]}, {"n": 7, "nome": "Achaiah", "coro": 0, "ini": 421, "fim": 425, "salmo": "Salmo 103:8", "salmoCat": "Salmo 102", "virtude": "Paciência e compreensão dos mistérios da natureza", "desc": "Paciência sábia: ensina a esperar o tempo certo e a compreender os segredos da natureza.", "datas": [[1, 12], [3, 26], [6, 7], [8, 19], [10, 31]]}, {"n": 8, "nome": "Cahetel", "coro": 0, "ini": 426, "fim": 430, "salmo": "Salmo 95:6", "salmoCat": "Salmo 94", "virtude": "Gratidão, bênçãos e boas colheitas", "desc": "Bênção da colheita: inspira gratidão e favorece frutos, prosperidade e boas colheitas.", "datas": [[1, 13], [3, 27], [6, 8], [8, 20], [11, 1]]}, {"n": 9, "nome": "Haziel", "coro": 1, "ini": 501, "fim": 505, "salmo": "Salmo 25:6", "salmoCat": "Salmo 24", "virtude": "Misericórdia, perdão e reconciliação", "desc": "Misericórdia que reconcilia: ajuda a perdoar, a pedir perdão e a restaurar a confiança.", "datas": [[1, 14], [3, 28], [6, 9], [8, 21], [11, 2]]}, {"n": 10, "nome": "Aladiah", "coro": 1, "ini": 506, "fim": 511, "salmo": "Salmo 33:22", "salmoCat": "Salmo 32", "virtude": "Graça, renovação e boa saúde", "desc": "Graça da renovação: favorece recomeços, saúde e a segunda chance merecida.", "datas": [[1, 15], [3, 29], [6, 10], [8, 22], [11, 3]]}, {"n": 11, "nome": "Lauviah", "coro": 1, "ini": 512, "fim": 516, "salmo": "Salmo 18:46", "salmoCat": "Salmo 17", "virtude": "Vitória, reconhecimento e autoconfiança", "desc": "Vitória serena: fortalece a autoconfiança e o reconhecimento pelo mérito.", "datas": [[1, 16], [3, 30], [6, 11], [8, 23], [11, 4]]}, {"n": 12, "nome": "Hahaiah", "coro": 1, "ini": 517, "fim": 521, "salmo": "Salmo 110:1", "salmoCat": "Salmo 109", "virtude": "Refúgio, sonhos e proteção", "desc": "Refúgio seguro: protege em sonhos e na vigília, guardando segredos e a paz interior.", "datas": [[1, 17], [3, 31], [6, 12], [8, 24], [11, 5]]}, {"n": 13, "nome": "Iezalel", "coro": 1, "ini": 522, "fim": 526, "salmo": "Salmo 98:4", "salmoCat": "Salmo 97", "virtude": "Lealdade, amizade e reconciliação", "desc": "Fidelidade e amizade: sustenta laços verdadeiros e reconciliações duradouras.", "datas": [[1, 18], [4, 1], [6, 13], [8, 25], [11, 6]]}, {"n": 14, "nome": "Mebahel", "coro": 1, "ini": 527, "fim": 531, "salmo": "Salmo 9:9", "salmoCat": null, "virtude": "Justiça, verdade e liberdade", "desc": "Justiça que liberta: defende a verdade e ajuda a romper opressões e injustiças.", "datas": [[1, 19], [4, 2], [6, 14], [8, 26], [11, 7]]}, {"n": 15, "nome": "Hariel", "coro": 1, "ini": 601, "fim": 606, "salmo": "Salmo 94:22", "salmoCat": "Salmo 93", "virtude": "Pureza, fé e descobertas úteis", "desc": "Pureza e fé: inspira descobertas úteis e uma espiritualidade limpa e prática.", "datas": [[1, 20], [4, 3], [6, 15], [8, 27], [11, 8]]}, {"n": 16, "nome": "Hakamiah", "coro": 1, "ini": 607, "fim": 611, "salmo": "Salmo 88:1", "salmoCat": "Salmo 87", "virtude": "Lealdade, liderança e proteção contra traições", "desc": "Lealdade protetora: guarda contra traições e fortalece lideranças justas.", "datas": [[1, 21], [4, 4], [6, 16], [8, 28], [11, 9]]}, {"n": 17, "nome": "Lauviah", "coro": 2, "ini": 612, "fim": 616, "salmo": "Salmo 8:9", "salmoCat": null, "virtude": "Intuição, revelações em sonhos e música", "desc": "Intuição profunda: revela em sonhos e inspira a música e a sensibilidade. É o segundo anjo chamado Lauviah, por isso também conhecido como Loviah.", "datas": [[1, 22], [4, 5], [6, 17], [8, 29], [11, 10]]}, {"n": 18, "nome": "Caliel", "coro": 2, "ini": 617, "fim": 621, "salmo": "Salmo 35:24", "salmoCat": "Salmo 34", "virtude": "Verdade, justiça e auxílio em disputas", "desc": "Verdade que decide: auxilia em disputas e julgamentos, trazendo clareza e justiça.", "datas": [[1, 23], [4, 6], [6, 18], [8, 30], [11, 11]]}, {"n": 19, "nome": "Leuviah", "coro": 2, "ini": 622, "fim": 627, "salmo": "Salmo 40:1", "salmoCat": "Salmo 39", "virtude": "Memória, inteligência e alegria", "desc": "Memória viva: fortalece a inteligência, os estudos e a alegria de aprender.", "datas": [[1, 24], [4, 7], [6, 19], [8, 31], [11, 12]]}, {"n": 20, "nome": "Pahaliah", "coro": 2, "ini": 628, "fim": 702, "salmo": "Salmo 120:1-2", "salmoCat": "Salmo 119", "virtude": "Vocação, valores e vida espiritual", "desc": "Vocação e valores: orienta a vida espiritual e a fidelidade aos próprios princípios.", "datas": [[1, 25], [4, 8], [6, 20], [9, 1], [11, 13]]}, {"n": 21, "nome": "Nelchael", "coro": 2, "ini": 703, "fim": 707, "salmo": "Salmo 31:14", "salmoCat": "Salmo 30", "virtude": "Estudo, ciência e proteção contra calúnias", "desc": "Estudo que protege: favorece a ciência e guarda contra calúnias e ignorância.", "datas": [[1, 26], [4, 9], [6, 21], [9, 2], [11, 14]]}, {"n": 22, "nome": "Ieiaiel", "coro": 2, "ini": 708, "fim": 712, "salmo": "Salmo 121:5", "salmoCat": "Salmo 120", "virtude": "Renome, fortuna e diplomacia", "desc": "Renome e fortuna: favorece diplomacia, reputação e êxito em empreendimentos.", "datas": [[1, 27], [4, 10], [6, 22], [9, 3], [11, 15]]}, {"n": 23, "nome": "Melahel", "coro": 2, "ini": 713, "fim": 718, "salmo": "Salmo 121:8", "salmoCat": "Salmo 120", "virtude": "Cura pelas plantas e proteção", "desc": "Cura da natureza: inspira o cuidado com plantas medicinais e a proteção do corpo.", "datas": [[1, 28], [4, 11], [6, 23], [9, 4], [11, 16]]}, {"n": 24, "nome": "Hahuiah", "coro": 2, "ini": 719, "fim": 723, "salmo": "Salmo 33:18", "salmoCat": "Salmo 32", "virtude": "Proteção, refúgio e boa-fé", "desc": "Refúgio e boa-fé: protege quem busca abrigo e sustenta a confiança nos outros.", "datas": [[1, 29], [4, 12], [6, 24], [9, 5], [11, 17]]}, {"n": 25, "nome": "Nith-Haiah", "coro": 3, "ini": 724, "fim": 728, "salmo": "Salmo 9:1", "salmoCat": null, "virtude": "Sabedoria, espiritualidade e revelação", "desc": "Sabedoria revelada: aprofunda a espiritualidade e a compreensão dos mistérios.", "datas": [[1, 30], [4, 13], [6, 25], [9, 6], [11, 18]]}, {"n": 26, "nome": "Haaiah", "coro": 3, "ini": 729, "fim": 802, "salmo": "Salmo 119:145", "salmoCat": "Salmo 118", "virtude": "Discrição, diplomacia e contemplação", "desc": "Discrição diplomática: ensina silêncio oportuno, contemplação e tato nas relações.", "datas": [[1, 31], [4, 14], [6, 26], [9, 7], [11, 19]]}, {"n": 27, "nome": "Ierathel", "coro": 3, "ini": 803, "fim": 807, "salmo": "Salmo 140:1", "salmoCat": "Salmo 139", "virtude": "Missão, civilização e difusão do conhecimento", "desc": "Missão que ilumina: inspira a difundir conhecimento e a civilizar pelo exemplo.", "datas": [[2, 1], [4, 15], [6, 27], [9, 8], [11, 20]]}, {"n": 28, "nome": "Seehiah", "coro": 3, "ini": 808, "fim": 813, "salmo": "Salmo 71:12", "salmoCat": "Salmo 70", "virtude": "Saúde, longevidade e prudência", "desc": "Prudência e longevidade: guarda a saúde e ensina a prevenir antes de remediar.", "datas": [[2, 2], [4, 16], [6, 28], [9, 9], [11, 21]]}, {"n": 29, "nome": "Reiiel", "coro": 3, "ini": 814, "fim": 818, "salmo": "Salmo 54:4", "salmoCat": "Salmo 53", "virtude": "Libertação, proteção e fé", "desc": "Libertação e fé: ajuda a romper amarras e a confiar no caminho espiritual.", "datas": [[2, 3], [4, 17], [6, 29], [9, 10], [11, 22]]}, {"n": 30, "nome": "Omael", "coro": 3, "ini": 819, "fim": 823, "salmo": "Salmo 71:5", "salmoCat": "Salmo 70", "virtude": "Fertilidade, paciência e alegria de viver", "desc": "Alegria de viver: favorece fertilidade, paciência e o florescimento da vida.", "datas": [[2, 4], [4, 18], [6, 30], [9, 11], [11, 23]]}, {"n": 31, "nome": "Lecabel", "coro": 3, "ini": 824, "fim": 828, "salmo": "Salmo 71:16", "salmoCat": "Salmo 70", "virtude": "Talento, ideias luminosas e bom julgamento", "desc": "Talento luminoso: desperta ideias claras e julgamento justo nas decisões.", "datas": [[2, 5], [4, 19], [7, 1], [9, 12], [11, 24]]}, {"n": 32, "nome": "Vasariah", "coro": 3, "ini": 829, "fim": 902, "salmo": "Salmo 33:4", "salmoCat": "Salmo 32", "virtude": "Clemência, memória e eloquência", "desc": "Clemência e palavra: favorece memória, eloquência e perdão generoso.", "datas": [[2, 6], [4, 20], [7, 2], [9, 13], [11, 25]]}, {"n": 33, "nome": "Iehuiah", "coro": 4, "ini": 903, "fim": 908, "salmo": "Salmo 94:11", "salmoCat": "Salmo 93", "virtude": "Lealdade, ordem e responsabilidade", "desc": "Ordem responsável: sustenta lealdade, disciplina e dever bem cumprido.", "datas": [[2, 7], [4, 21], [7, 3], [9, 14], [11, 26]]}, {"n": 34, "nome": "Lehahiah", "coro": 4, "ini": 909, "fim": 913, "salmo": "Salmo 131:3", "salmoCat": "Salmo 130", "virtude": "Obediência, paz e confiança", "desc": "Paz confiante: inspira obediência serena, harmonia e confiança no fluxo da vida.", "datas": [[2, 8], [4, 22], [7, 4], [9, 15], [11, 27]]}, {"n": 35, "nome": "Chavakiah", "coro": 4, "ini": 914, "fim": 918, "salmo": "Salmo 116:1", "salmoCat": "Salmo 114", "virtude": "Reconciliação e harmonia familiar", "desc": "Reconciliação familiar: restaura laços rompidos e a paz dentro de casa.", "datas": [[2, 9], [4, 23], [7, 5], [9, 16], [11, 28]]}, {"n": 36, "nome": "Menadel", "coro": 4, "ini": 919, "fim": 923, "salmo": "Salmo 26:8", "salmoCat": "Salmo 25", "virtude": "Trabalho, perseverança e liberdade", "desc": "Trabalho perseverante: sustenta quem labuta e ajuda a conquistar liberdade.", "datas": [[2, 10], [4, 24], [7, 6], [9, 17], [11, 29]]}, {"n": 37, "nome": "Aniel", "coro": 4, "ini": 924, "fim": 928, "salmo": "Salmo 80:3", "salmoCat": "Salmo 79", "virtude": "Coragem, vitória e romper círculos viciosos", "desc": "Coragem vitoriosa: ajuda a romper círculos viciosos e a vencer pelo mérito.", "datas": [[2, 11], [4, 25], [7, 7], [9, 18], [11, 30]]}, {"n": 38, "nome": "Haamiah", "coro": 4, "ini": 929, "fim": 1003, "salmo": "Salmo 91:9", "salmoCat": "Salmo 90", "virtude": "Verdade, ritual e proteção", "desc": "Verdade e rito: protege a prática espiritual sincera e a busca da verdade.", "datas": [[2, 12], [4, 26], [7, 8], [9, 19], [12, 1]]}, {"n": 39, "nome": "Rehael", "coro": 4, "ini": 1004, "fim": 1008, "salmo": "Salmo 30:10", "salmoCat": "Salmo 29", "virtude": "Saúde, renovação e amor entre pais e filhos", "desc": "Amor que renova: favorece saúde e o afeto entre pais e filhos.", "datas": [[2, 13], [4, 27], [7, 9], [9, 20], [12, 2]]}, {"n": 40, "nome": "Ieiazel", "coro": 4, "ini": 1009, "fim": 1013, "salmo": "Salmo 88:14", "salmoCat": "Salmo 87", "virtude": "Consolo, libertação e criatividade", "desc": "Consolo criativo: alivia dores, liberta de pesos e desperta a criatividade.", "datas": [[2, 14], [4, 28], [7, 10], [9, 21], [12, 3]]}, {"n": 41, "nome": "Hahahel", "coro": 5, "ini": 1014, "fim": 1018, "salmo": "Salmo 120:2", "salmoCat": "Salmo 119", "virtude": "Missão, fé e vocação de servir", "desc": "Missão de servir: inspira fé ativa e vocação dedicada ao bem comum.", "datas": [[2, 15], [4, 29], [7, 11], [9, 22], [12, 4]]}, {"n": 42, "nome": "Mikael", "coro": 5, "ini": 1019, "fim": 1023, "salmo": "Salmo 121:7", "salmoCat": "Salmo 120", "virtude": "Ordem, autoridade justa e viagens seguras", "desc": "Ordem justa: protege viagens e favorece autoridade exercida com equidade.", "datas": [[2, 16], [4, 30], [7, 12], [9, 23], [12, 5]]}, {"n": 43, "nome": "Veuliah", "coro": 5, "ini": 1024, "fim": 1028, "salmo": "Salmo 88:13", "salmoCat": "Salmo 87", "virtude": "Prosperidade, paz e libertação", "desc": "Prosperidade em paz: favorece abundância serena e libertação de dívidas e pesos.", "datas": [[2, 17], [5, 1], [7, 13], [9, 24], [12, 6]]}, {"n": 44, "nome": "Ielahiah", "coro": 5, "ini": 1029, "fim": 1102, "salmo": "Salmo 119:108", "salmoCat": "Salmo 118", "virtude": "Proteção, coragem e sucesso em causas justas", "desc": "Coragem protetora: sustenta causas justas e guarda quem luta pelo bem.", "datas": [[2, 18], [5, 2], [7, 14], [9, 25], [12, 7]]}, {"n": 45, "nome": "Sealiah", "coro": 5, "ini": 1103, "fim": 1107, "salmo": "Salmo 94:18", "salmoCat": "Salmo 93", "virtude": "Motivação, força de vontade e saúde", "desc": "Vontade que motiva: renova ânimo, saúde e força para seguir adiante.", "datas": [[2, 19], [5, 3], [7, 15], [9, 26], [12, 8]]}, {"n": 46, "nome": "Ariel", "coro": 5, "ini": 1108, "fim": 1112, "salmo": "Salmo 145:9", "salmoCat": "Salmo 144", "virtude": "Percepção, revelações e gratidão", "desc": "Percepção grata: aguça a intuição, traz revelações e ensina a agradecer.", "datas": [[2, 20], [5, 4], [7, 16], [9, 27], [12, 9]]}, {"n": 47, "nome": "Asaliah", "coro": 5, "ini": 1113, "fim": 1117, "salmo": "Salmo 92:5", "salmoCat": "Salmo 91", "virtude": "Verdade, contemplação e justiça", "desc": "Verdade contemplativa: inspira justiça, estudo e elevação espiritual.", "datas": [[2, 21], [5, 5], [7, 17], [9, 28], [12, 10]]}, {"n": 48, "nome": "Mihael", "coro": 5, "ini": 1118, "fim": 1122, "salmo": "Salmo 98:2", "salmoCat": "Salmo 97", "virtude": "Lealdade, fertilidade e paz entre parceiros", "desc": "Paz entre parceiros: favorece lealdade, fertilidade e harmonia afetiva.", "datas": [[2, 22], [5, 6], [7, 18], [9, 29], [12, 11]]}, {"n": 49, "nome": "Vehuel", "coro": 6, "ini": 1123, "fim": 1127, "salmo": "Salmo 145:3", "salmoCat": "Salmo 144", "virtude": "Elevação, generosidade de espírito e sabedoria", "desc": "Elevação generosa: inspira sabedoria, grandeza de espírito e generosidade.", "datas": [[2, 23], [5, 7], [7, 19], [9, 30], [12, 12]]}, {"n": 50, "nome": "Daniel", "coro": 6, "ini": 1128, "fim": 1202, "salmo": "Salmo 145:8", "salmoCat": "Salmo 144", "virtude": "Eloquência, misericórdia e boas decisões", "desc": "Palavra misericordiosa: favorece eloquência, boas decisões e consolo.", "datas": [[2, 24], [5, 8], [7, 20], [10, 1], [12, 13]]}, {"n": 51, "nome": "Hahasiah", "coro": 6, "ini": 1203, "fim": 1207, "salmo": "Salmo 104:31", "salmoCat": "Salmo 103", "virtude": "Sabedoria, medicina e conhecimento profundo", "desc": "Conhecimento profundo: inspira medicina, ciência e sabedoria prática.", "datas": [[2, 25], [5, 9], [7, 21], [10, 2], [12, 14]]}, {"n": 52, "nome": "Imamiah", "coro": 6, "ini": 1208, "fim": 1212, "salmo": "Salmo 7:17", "salmoCat": null, "virtude": "Reparação, viagens seguras e libertação", "desc": "Reparação e caminho: ajuda a corrigir erros, viajar seguro e libertar-se.", "datas": [[2, 26], [5, 10], [7, 22], [10, 3], [12, 15]]}, {"n": 53, "nome": "Nanael", "coro": 6, "ini": 1213, "fim": 1217, "salmo": "Salmo 119:75", "salmoCat": "Salmo 118", "virtude": "Meditação, estudo e conexão espiritual", "desc": "Silêncio que ensina: favorece meditação, estudo e conexão espiritual.", "datas": [[2, 27], [5, 11], [7, 23], [10, 4], [12, 16]]}, {"n": 54, "nome": "Nithael", "coro": 6, "ini": 1218, "fim": 1222, "salmo": "Salmo 103:19", "salmoCat": "Salmo 102", "virtude": "Juventude, longevidade e estabilidade", "desc": "Estabilidade e vigor: favorece longevidade, juventude de espírito e constância.", "datas": [[2, 28], [5, 12], [7, 24], [10, 5], [12, 17]]}, {"n": 55, "nome": "Mebahiah", "coro": 6, "ini": 1223, "fim": 1227, "salmo": "Salmo 102:12", "salmoCat": "Salmo 101", "virtude": "Clareza, valores e consolo", "desc": "Clareza e valores: traz consolo, lucidez moral e firmeza de princípios.", "datas": [[3, 1], [5, 13], [7, 25], [10, 6], [12, 18]]}, {"n": 56, "nome": "Poiel", "coro": 6, "ini": 1228, "fim": 1231, "salmo": "Salmo 145:14", "salmoCat": "Salmo 144", "virtude": "Fortuna, apoio e modéstia", "desc": "Fortuna modesta: favorece apoio oportuno, sorte e humildade.", "datas": [[3, 2], [5, 14], [7, 26], [10, 7], [12, 19]]}, {"n": 57, "nome": "Nemamiah", "coro": 7, "ini": 101, "fim": 105, "salmo": "Salmo 115:11", "salmoCat": "Salmo 113", "virtude": "Discernimento, coragem e prosperidade", "desc": "Discernimento corajoso: ajuda a decidir com lucidez e a prosperar com justiça.", "datas": [[3, 3], [5, 15], [7, 27], [10, 8], [12, 20]]}, {"n": 58, "nome": "Ieialel", "coro": 7, "ini": 106, "fim": 110, "salmo": "Salmo 6:3", "salmoCat": null, "virtude": "Força mental, bom ânimo e cura", "desc": "Força da mente: renova ânimo, clareza mental e processos de cura.", "datas": [[3, 4], [5, 16], [7, 28], [10, 9], [12, 21]]}, {"n": 59, "nome": "Harahel", "coro": 7, "ini": 111, "fim": 115, "salmo": "Salmo 113:3", "salmoCat": "Salmo 112", "virtude": "Conhecimento, registros e fertilidade", "desc": "Conhecimento guardado: favorece estudos, registros e fertilidade de ideias.", "datas": [[3, 5], [5, 17], [7, 29], [10, 10], [12, 22]]}, {"n": 60, "nome": "Mizrael", "coro": 7, "ini": 116, "fim": 120, "salmo": "Salmo 145:17", "salmoCat": "Salmo 144", "virtude": "Reparação, equilíbrio interior e lealdade", "desc": "Equilíbrio reparador: ajuda a corrigir rumos e a restaurar a harmonia interior.", "datas": [[3, 6], [5, 18], [7, 30], [10, 11], [12, 23]]}, {"n": 61, "nome": "Umabel", "coro": 7, "ini": 121, "fim": 125, "salmo": "Salmo 113:2", "salmoCat": "Salmo 112", "virtude": "Amizade, afinidade e conhecimento do cosmos", "desc": "Amizade e cosmos: favorece afinidades verdadeiras e o estudo do universo.", "datas": [[3, 7], [5, 19], [7, 31], [10, 12], [12, 24]]}, {"n": 62, "nome": "Iahhel", "coro": 7, "ini": 126, "fim": 130, "salmo": "Salmo 119:159", "salmoCat": "Salmo 118", "virtude": "Sabedoria, solidão frutífera e paz", "desc": "Sabedoria do silêncio: ensina a solidão frutífera e a paz interior.", "datas": [[3, 8], [5, 20], [8, 1], [10, 13], [12, 25]]}, {"n": 63, "nome": "Anauel", "coro": 7, "ini": 131, "fim": 204, "salmo": "Salmo 100:2", "salmoCat": "Salmo 99", "virtude": "Unidade, sucesso nos negócios e proteção", "desc": "Unidade próspera: favorece negócios justos, proteção e cooperação.", "datas": [[3, 9], [5, 21], [8, 2], [10, 14], [12, 26]]}, {"n": 64, "nome": "Mehiel", "coro": 7, "ini": 205, "fim": 209, "salmo": "Salmo 33:18", "salmoCat": "Salmo 32", "virtude": "Inspiração, escrita e proteção na adversidade", "desc": "Inspiração escrita: protege na adversidade e desperta a palavra criadora.", "datas": [[3, 10], [5, 22], [8, 3], [10, 15], [12, 27]]}, {"n": 65, "nome": "Damabiah", "coro": 8, "ini": 210, "fim": 214, "salmo": "Salmo 90:13", "salmoCat": "Salmo 89", "virtude": "Fonte de sabedoria, o mar e sucesso", "desc": "Fonte de sabedoria: ligado às águas, favorece sucesso e profundidade.", "datas": [[3, 11], [5, 23], [8, 4], [10, 16], [12, 28]]}, {"n": 66, "nome": "Manakel", "coro": 8, "ini": 215, "fim": 219, "salmo": "Salmo 38:21", "salmoCat": "Salmo 37", "virtude": "Calma, sonhos e discernir o certo do errado", "desc": "Calma e sonhos: ajuda a discernir o certo do errado e a dormir em paz.", "datas": [[3, 12], [5, 24], [8, 5], [10, 17], [12, 29]]}, {"n": 67, "nome": "Eiael", "coro": 8, "ini": 220, "fim": 224, "salmo": "Salmo 37:4", "salmoCat": "Salmo 36", "virtude": "Transformação, longevidade e ciência", "desc": "Transformação sábia: favorece ciência, longevidade e mudanças profundas.", "datas": [[3, 13], [5, 25], [8, 6], [10, 18], [12, 30]]}, {"n": 68, "nome": "Habuhiah", "coro": 8, "ini": 225, "fim": 301, "salmo": "Salmo 106:1", "salmoCat": "Salmo 105", "virtude": "Saúde, natureza e fertilidade", "desc": "Saúde e natureza: guarda o corpo, a fertilidade e o equilíbrio natural.", "datas": [[3, 14], [5, 26], [8, 7], [10, 19], [12, 31]]}, {"n": 69, "nome": "Rochel", "coro": 8, "ini": 302, "fim": 306, "salmo": "Salmo 16:5", "salmoCat": "Salmo 15", "virtude": "Recuperar o perdido, restituição e justiça", "desc": "Restituição justa: ajuda a recuperar o que foi perdido e a reparar injustiças.", "datas": [[1, 1], [3, 15], [5, 27], [8, 8], [10, 20]]}, {"n": 70, "nome": "Iabamiah", "coro": 8, "ini": 307, "fim": 311, "salmo": "Gênesis 1:1", "salmoCat": null, "virtude": "Regeneração, transformação e renascimento", "desc": "Renascimento: inspira regeneração, transformação e novos ciclos de vida.", "datas": [[1, 2], [3, 16], [5, 28], [8, 9], [10, 21]]}, {"n": 71, "nome": "Haiaiel", "coro": 8, "ini": 312, "fim": 316, "salmo": "Salmo 109:30", "salmoCat": "Salmo 108", "virtude": "Proteção, coragem e força contra a opressão", "desc": "Força protetora: guarda contra opressões e sustenta a coragem de resistir.", "datas": [[1, 3], [3, 17], [5, 29], [8, 10], [10, 22]]}, {"n": 72, "nome": "Mumiah", "coro": 8, "ini": 317, "fim": 320, "salmo": "Salmo 116:7", "salmoCat": "Salmo 114", "virtude": "Fins de ciclo, renovação e novos começos", "desc": "Fim e recomeço: encerra ciclos com serenidade e abre caminho ao novo. Seu período fecha o ano angélico, e em 21 de março o ciclo recomeça com Vehuiah.", "datas": [[1, 4], [3, 18], [5, 30], [8, 11], [10, 23]]}];
+const CHOIRS = [{"nome": "Serafins", "arcanjo": "Metatron", "tema": "Vontade e amor que iniciam", "desc": "Os Serafins são descritos como os mais próximos da fonte divina — o coro do ardor. Na tradição dos 72 anjos, seus oito nomes carregam impulso de começo: vontade, amor, proteção e a coragem de dar o primeiro passo."}, {"nome": "Querubins", "arcanjo": "Raziel", "tema": "Sabedoria e verdade", "desc": "Os Querubins guardam o conhecimento. Seus anjos falam de perdão, verdade e da capacidade de enxergar além da aparência — sabedoria que protege e renova."}, {"nome": "Tronos", "arcanjo": "Tsafkiel", "tema": "Compreensão e forma", "desc": "Os Tronos representam a compreensão que dá forma ao mundo. Seus anjos ajudam a entender, estudar e permanecer protegido, com memória, intuição e justiça."}, {"nome": "Dominações", "arcanjo": "Tsadkiel", "tema": "Ordem generosa", "desc": "As Dominações governam com generosidade e ordem justa. Seus anjos distribuem sabedoria, saúde e abundância, com discrição, prudência e boa palavra."}, {"nome": "Potestades", "arcanjo": "Camael", "tema": "Força e limites", "desc": "As Potestades são o coro da força e dos limites saudáveis. Seus anjos trazem disciplina, coragem e a capacidade de reconciliar e romper círculos viciosos."}, {"nome": "Virtudes", "arcanjo": "Rafael", "tema": "Equilíbrio e cura", "desc": "As Virtudes unem propósito, saúde e harmonia. Seus anjos falam de missão, motivação e cura — a energia que sustenta o caminho com equilíbrio."}, {"nome": "Principados", "arcanjo": "Haniel", "tema": "Vitória e beleza", "desc": "Os Principados elevam e inspiram. Seus anjos favorecem eloquência, boa fortuna, estudo e a elevação do espírito com generosidade."}, {"nome": "Arcanjos", "arcanjo": "Miguel", "tema": "Conhecimento e palavra", "desc": "Os Arcanjos são os mensageiros do conhecimento e da palavra. Seus anjos trazem discernimento, estudo, inspiração e proteção na adversidade."}, {"nome": "Anjos", "arcanjo": "Gabriel", "tema": "Sonhos, saúde e ciclos", "desc": "Os Anjos são o coro mais próximo do mundo material. Seus nomes guardam os sonhos, a saúde e a virada dos ciclos — do fim sereno ao recomeço."}];
+const MAJORS = [{"tipo": "maior", "numero": 0, "nome": "O Louco", "simbolo": "✦", "chaves": "começo, espontaneidade, fé", "significado": "O Louco é o passo antes do caminho: a alma que se lança ao mundo com leveza, curiosidade e confiança. Fala de inícios, de viagens interiores e exteriores, e da coragem de não saber ainda. Em sombra, alerta para imprudência e dispersão.", "conselho": "Dê o primeiro passo sem exigir garantias; leve só o essencial e confie no caminho."}, {"tipo": "maior", "numero": 1, "nome": "O Mago", "simbolo": "☿", "chaves": "vontade, habilidade, iniciativa", "significado": "O Mago reúne os quatro elementos sobre a mesa e os põe a trabalhar: é a vontade que transforma ideia em ato. Indica talento, comunicação clara e momento de agir com os recursos que já se tem. Em sombra, pede atenção a ilusões e manipulação.", "conselho": "Use o que você já sabe e já tem; comece agora, com foco e palavra clara."}, {"tipo": "maior", "numero": 2, "nome": "A Sacerdotisa", "simbolo": "☽", "chaves": "intuição, mistério, silêncio", "significado": "A Sacerdotisa guarda o que ainda não foi dito. Representa intuição, estudo profundo, sonhos e o conhecimento que amadurece em silêncio. Pede escuta interior antes da decisão. Em sombra, pode indicar segredos guardados ou passividade.", "conselho": "Silencie, observe e confie no que a intuição mostra antes de agir."}, {"tipo": "maior", "numero": 3, "nome": "A Imperatriz", "simbolo": "♀", "chaves": "abundância, criação, cuidado", "significado": "A Imperatriz é a terra fértil: criação, afeto, beleza e crescimento. Fala de projetos que florescem, de maternidade em sentido amplo e de prazer de viver. Em sombra, alerta para excessos e acomodação.", "conselho": "Cuide do que está crescendo; crie com prazer e deixe a abundância circular."}, {"tipo": "maior", "numero": 4, "nome": "O Imperador", "simbolo": "♂", "chaves": "estrutura, autoridade, ordem", "significado": "O Imperador ergue muros e fundações: disciplina, responsabilidade e liderança. Indica construir com método, proteger o que importa e assumir o comando da própria vida. Em sombra, pode virar rigidez e controle excessivo.", "conselho": "Organize, estabeleça limites e construa com constância."}, {"tipo": "maior", "numero": 5, "nome": "O Hierofante", "simbolo": "⚜", "chaves": "tradição, ensino, valores", "significado": "O Hierofante transmite o saber herdado: tradição, fé, estudo e instituições. Fala de buscar orientação, respeitar valores e aprender com quem veio antes. Em sombra, alerta para dogmas e conformismo.", "conselho": "Busque uma referência sólida; aprenda com a tradição sem perder o senso crítico."}, {"tipo": "maior", "numero": 6, "nome": "Os Enamorados", "simbolo": "♥", "chaves": "escolha, união, valores", "significado": "Os Enamorados falam de encontro e de escolha: amor, parcerias e decisões que pedem alinhar desejo e valores. É a carta do coração que escolhe com consciência. Em sombra, indica indecisão ou escolhas por impulso.", "conselho": "Escolha com o coração e com a consciência; alinhe desejo e valores."}, {"tipo": "maior", "numero": 7, "nome": "O Carro", "simbolo": "☀", "chaves": "direção, vitória, movimento", "significado": "O Carro avança com rédeas firmes: direção, determinação e vitória pelo esforço. Indica viagem, mudança e conquista de quem mantém o foco apesar das forças contrárias. Em sombra, alerta para pressa e perda de direção.", "conselho": "Defina o destino, segure as rédeas e avance sem dispersar."}, {"tipo": "maior", "numero": 8, "nome": "A Força", "simbolo": "∞", "chaves": "coragem serena, domínio, compaixão", "significado": "A Força doma o leão com gentileza: coragem calma, paciência e domínio dos próprios impulsos. Fala de vencer pela serenidade, não pela violência. Em sombra, pode indicar medo ou repressão das emoções.", "conselho": "Respire, seja firme e gentil consigo; a força verdadeira não precisa gritar."}, {"tipo": "maior", "numero": 9, "nome": "O Eremita", "simbolo": "✧", "chaves": "busca interior, sabedoria, recolhimento", "significado": "O Eremita ergue a lanterna no caminho solitário: busca interior, estudo e amadurecimento. Pede tempo de recolhimento para enxergar com clareza. Em sombra, alerta para isolamento prolongado.", "conselho": "Recolha-se um pouco, estude a questão e volte com a própria luz."}, {"tipo": "maior", "numero": 10, "nome": "A Roda da Fortuna", "simbolo": "◉", "chaves": "ciclos, destino, virada", "significado": "A Roda gira: ciclos que se fecham e se abrem, sorte que muda, destino em movimento. Indica virada de fase e a necessidade de acompanhar o ritmo da vida. Em sombra, lembra que resistir à mudança custa caro.", "conselho": "Aceite a virada do ciclo e posicione-se para a nova fase."}, {"tipo": "maior", "numero": 11, "nome": "A Justiça", "simbolo": "⚖", "chaves": "verdade, equilíbrio, responsabilidade", "significado": "A Justiça pesa e corta: verdade, equilíbrio e consequências. Fala de decisões justas, contratos, exames e de colher o que se plantou. Em sombra, alerta para parcialidade e rigor sem compaixão.", "conselho": "Seja justo consigo e com os outros; decida com fatos e responsabilidade."}, {"tipo": "maior", "numero": 12, "nome": "O Enforcado", "simbolo": "△", "chaves": "pausa, entrega, nova perspectiva", "significado": "O Enforcado vê o mundo de cabeça para baixo: pausa, entrega e mudança de perspectiva. Indica esperar, sacrificar o controle e enxergar o que a pressa escondia. Em sombra, pode ser estagnação e vitimismo.", "conselho": "Pause, mude o ângulo de visão e deixe a resposta amadurecer."}, {"tipo": "maior", "numero": 13, "nome": "A Morte", "simbolo": "☠", "chaves": "fim de ciclo, transformação, renascimento", "significado": "A Morte encerra para renovar: fim de uma fase, desapego e transformação profunda. Não anuncia tragédia; anuncia que algo cumpriu seu tempo. Em sombra, indica resistência ao fim inevitável.", "conselho": "Encerre o que terminou e abra espaço para o novo nascer."}, {"tipo": "maior", "numero": 14, "nome": "A Temperança", "simbolo": "♒", "chaves": "equilíbrio, paciência, harmonia", "significado": "A Temperança mistura as águas com medida: equilíbrio, paciência e cura gradual. Fala de harmonizar opostos e avançar no ritmo certo. Em sombra, alerta para excesso ou falta de moderação.", "conselho": "Modere, misture com calma e confie no processo gradual."}, {"tipo": "maior", "numero": 15, "nome": "O Diabo", "simbolo": "♑", "chaves": "apego, sombra, desejo", "significado": "O Diabo mostra as correntes que nós mesmos aceitamos: apego, vícios, medo e desejos que escravizam. É um convite a enxergar a sombra e recuperar a liberdade. Em sombra, indica dependência e autossabotagem.", "conselho": "Nomeie o apego que prende você e dê um passo concreto para se libertar."}, {"tipo": "maior", "numero": 16, "nome": "A Torre", "simbolo": "⚡", "chaves": "ruptura, revelação, libertação", "significado": "A Torre cai para revelar: ruptura súbita de estruturas falsas e libertação pelo choque da verdade. Indica mudanças abruptas que, embora desconfortáveis, libertam. Em sombra, pode ser o medo de deixar cair o que já ruiu.", "conselho": "Deixe cair o que é falso; reconstrua sobre bases verdadeiras."}, {"tipo": "maior", "numero": 17, "nome": "A Estrela", "simbolo": "★", "chaves": "esperança, cura, inspiração", "significado": "A Estrela brilha depois da tempestade: esperança, cura e inspiração. Fala de renovação da fé, criatividade e águas que voltam a fluir. Em sombra, pede cuidado com expectativas irreais.", "conselho": "Renove a esperança, cuide de si e deixe a inspiração guiar."}, {"tipo": "maior", "numero": 18, "nome": "A Lua", "simbolo": "☾", "chaves": "inconsciente, sonhos, incerteza", "significado": "A Lua ilumina o caminho dos sonhos e dos medos: inconsciente, intuição e incerteza. Pede atenção ao que está oculto e às ilusões. Em sombra, indica confusão e ansiedade sem fundamento.", "conselho": "Escute os sonhos, mas confirme os fatos antes de decidir."}, {"tipo": "maior", "numero": 19, "nome": "O Sol", "simbolo": "☉", "chaves": "alegria, vitalidade, clareza", "significado": "O Sol traz luz plena: alegria, vitalidade, sucesso e clareza. Fala de energia, reconhecimento e verdade que aparece. Em sombra, pode indicar excesso de otimismo ou vaidade.", "conselho": "Celebre, compartilhe sua luz e avance com confiança."}, {"tipo": "maior", "numero": 20, "nome": "O Julgamento", "simbolo": "♪", "chaves": "despertar, chamado, renascimento", "significado": "O Julgamento soa a trombeta do despertar: chamado interior, avaliação do passado e renascimento. Indica decisão importante e uma nova etapa de vida. Em sombra, alerta para autocrítica paralisante.", "conselho": "Escute o chamado, perdoe o passado e responda à nova etapa."}, {"tipo": "maior", "numero": 21, "nome": "O Mundo", "simbolo": "◎", "chaves": "realização, integração, conclusão", "significado": "O Mundo dança no centro do círculo: realização, integração e conclusão feliz de um ciclo. Fala de conquista, viagem e sensação de inteireza. Em sombra, pode indicar ciclo quase fechado que pede o último passo.", "conselho": "Reconheça a conquista, feche o ciclo e celebre a integração."}];
+const MINORS = [{"tipo": "menor", "naipe": "Paus", "posto": "Ás", "nome": "Ás de Paus", "simbolo": "♣", "chaves": "impulso, início, energia", "significado": "Uma faísca de energia pura: começo entusiasmado, ideia que pede ação e vontade de criar."}, {"tipo": "menor", "naipe": "Paus", "posto": "Dois", "nome": "Dois de Paus", "simbolo": "♣", "chaves": "planejamento, visão, decisão", "significado": "Olhar para o horizonte e planejar: escolhas sobre o futuro e os primeiros passos de um projeto."}, {"tipo": "menor", "naipe": "Paus", "posto": "Três", "nome": "Três de Paus", "simbolo": "♣", "chaves": "expansão, espera ativa, progresso", "significado": "O esforço começa a dar frutos: expansão, parcerias e espera confiante pelo resultado."}, {"tipo": "menor", "naipe": "Paus", "posto": "Quatro", "nome": "Quatro de Paus", "simbolo": "♣", "chaves": "celebração, estabilidade, lar", "significado": "Tempo de celebrar conquistas e fortalecer bases: alegria compartilhada e sensação de chegada."}, {"tipo": "menor", "naipe": "Paus", "posto": "Cinco", "nome": "Cinco de Paus", "simbolo": "♣", "chaves": "conflito, competição, atrito", "significado": "Disputas e competição saudável ou desgastante: é preciso defender o próprio espaço sem perder o foco."}, {"tipo": "menor", "naipe": "Paus", "posto": "Seis", "nome": "Seis de Paus", "simbolo": "♣", "chaves": "vitória, reconhecimento, progresso", "significado": "Reconhecimento pelo esforço: vitória pública, boas notícias e avanço confiante."}, {"tipo": "menor", "naipe": "Paus", "posto": "Sete", "nome": "Sete de Paus", "simbolo": "♣", "chaves": "defesa, perseverança, posição", "significado": "Defender a própria posição com firmeza: perseverança diante de desafios e concorrência."}, {"tipo": "menor", "naipe": "Paus", "posto": "Oito", "nome": "Oito de Paus", "simbolo": "♣", "chaves": "rapidez, movimento, notícias", "significado": "Tudo acelera: notícias, viagens e acontecimentos que se sucedem depressa. Aja sem demora."}, {"tipo": "menor", "naipe": "Paus", "posto": "Nove", "nome": "Nove de Paus", "simbolo": "♣", "chaves": "resistência, cautela, fôlego final", "significado": "Quase lá: resistência e cautela de quem já lutou muito e guarda forças para o trecho final."}, {"tipo": "menor", "naipe": "Paus", "posto": "Dez", "nome": "Dez de Paus", "simbolo": "♣", "chaves": "carga, responsabilidade, esforço", "significado": "Peso nos ombros: muitas responsabilidades acumuladas. É hora de delegar e aliviar a carga."}, {"tipo": "menor", "naipe": "Paus", "posto": "Valete", "nome": "Valete de Paus", "simbolo": "♣", "chaves": "entusiasmo, mensagem, descoberta", "significado": "Energia jovem e curiosa: notícias animadoras, vontade de explorar e começar algo novo."}, {"tipo": "menor", "naipe": "Paus", "posto": "Cavaleiro", "nome": "Cavaleiro de Paus", "simbolo": "♣", "chaves": "impulso, aventura, pressa", "significado": "Movimento rápido e apaixonado: aventura e iniciativa, com cuidado para não agir por impulso."}, {"tipo": "menor", "naipe": "Paus", "posto": "Rainha", "nome": "Rainha de Paus", "simbolo": "♣", "chaves": "confiança, carisma, calor", "significado": "Confiança calorosa que inspira os outros: liderança criativa, generosidade e presença marcante."}, {"tipo": "menor", "naipe": "Paus", "posto": "Rei", "nome": "Rei de Paus", "simbolo": "♣", "chaves": "liderança, visão, autoridade", "significado": "Liderança madura e visionária: capacidade de inspirar, decidir e conduzir projetos com energia."}, {"tipo": "menor", "naipe": "Copas", "posto": "Ás", "nome": "Ás de Copas", "simbolo": "♥", "chaves": "amor, abertura, sentimento novo", "significado": "O coração se abre: amor, compaixão e um sentimento novo que transborda."}, {"tipo": "menor", "naipe": "Copas", "posto": "Dois", "nome": "Dois de Copas", "simbolo": "♥", "chaves": "união, parceria, encontro", "significado": "Encontro de almas: parceria afetiva ou profissional em equilíbrio e atração mútua."}, {"tipo": "menor", "naipe": "Copas", "posto": "Três", "nome": "Três de Copas", "simbolo": "♥", "chaves": "amizade, celebração, comunidade", "significado": "Alegria compartilhada: amizades, festa e o prazer de estar entre os seus."}, {"tipo": "menor", "naipe": "Copas", "posto": "Quatro", "nome": "Quatro de Copas", "simbolo": "♥", "chaves": "apatia, introspecção, tédio", "significado": "Insatisfação silenciosa: o que se tem já não emociona; é hora de olhar para dentro e reavaliar."}, {"tipo": "menor", "naipe": "Copas", "posto": "Cinco", "nome": "Cinco de Copas", "simbolo": "♥", "chaves": "perda, luto, decepção", "significado": "Dor por algo perdido: luto e decepção, mas ainda há taças de pé — nem tudo se perdeu."}, {"tipo": "menor", "naipe": "Copas", "posto": "Seis", "nome": "Seis de Copas", "simbolo": "♥", "chaves": "nostalgia, memória, inocência", "significado": "Memórias doces do passado: nostalgia, reencontros e a simplicidade dos afetos antigos."}, {"tipo": "menor", "naipe": "Copas", "posto": "Sete", "nome": "Sete de Copas", "simbolo": "♥", "chaves": "ilusão, escolhas, fantasia", "significado": "Muitas opções e fantasias: cuidado com ilusões; escolha com os pés no chão."}, {"tipo": "menor", "naipe": "Copas", "posto": "Oito", "nome": "Oito de Copas", "simbolo": "♥", "chaves": "partida, busca, desapego", "significado": "Deixar para trás o que já não satisfaz e buscar algo mais profundo, mesmo com saudade."}, {"tipo": "menor", "naipe": "Copas", "posto": "Nove", "nome": "Nove de Copas", "simbolo": "♥", "chaves": "satisfação, desejo realizado, prazer", "significado": "Desejo atendido: satisfação emocional, prazer e a sensação de que a vida sorri."}, {"tipo": "menor", "naipe": "Copas", "posto": "Dez", "nome": "Dez de Copas", "simbolo": "♥", "chaves": "harmonia, família, plenitude", "significado": "Plenitude afetiva: família harmoniosa, amor maduro e felicidade compartilhada."}, {"tipo": "menor", "naipe": "Copas", "posto": "Valete", "nome": "Valete de Copas", "simbolo": "♥", "chaves": "sensibilidade, mensagem, intuição", "significado": "Coração sensível e criativo: mensagens afetivas, intuição aflorada e imaginação fértil."}, {"tipo": "menor", "naipe": "Copas", "posto": "Cavaleiro", "nome": "Cavaleiro de Copas", "simbolo": "♥", "chaves": "romance, proposta, idealismo", "significado": "O mensageiro do coração: proposta romântica, idealismo e busca pela beleza."}, {"tipo": "menor", "naipe": "Copas", "posto": "Rainha", "nome": "Rainha de Copas", "simbolo": "♥", "chaves": "empatia, acolhimento, intuição", "significado": "Acolhimento profundo: empatia, intuição afiada e cuidado que cura."}, {"tipo": "menor", "naipe": "Copas", "posto": "Rei", "nome": "Rei de Copas", "simbolo": "♥", "chaves": "equilíbrio emocional, sabedoria, calma", "significado": "Maturidade emocional: sabedoria serena, diplomacia e coração firme em águas agitadas."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Ás", "nome": "Ás de Espadas", "simbolo": "♠", "chaves": "clareza, verdade, corte", "significado": "A mente corta a névoa: clareza, verdade e uma decisão lúcida que abre caminho."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Dois", "nome": "Dois de Espadas", "simbolo": "♠", "chaves": "impasse, escolha difícil, pausa", "significado": "Impasse entre duas opções: é preciso tirar a venda e decidir com informação."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Três", "nome": "Três de Espadas", "simbolo": "♠", "chaves": "dor, separação, verdade dura", "significado": "Coração ferido por uma verdade dura: dor e separação que pedem acolhimento e tempo."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Quatro", "nome": "Quatro de Espadas", "simbolo": "♠", "chaves": "descanso, recuperação, pausa", "significado": "Pausa necessária: descanso, recuperação e silêncio para recarregar as forças."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Cinco", "nome": "Cinco de Espadas", "simbolo": "♠", "chaves": "conflito, derrota, tensão", "significado": "Conflito desgastante: vitórias vazias e tensões que pedem estratégia, não força."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Seis", "nome": "Seis de Espadas", "simbolo": "♠", "chaves": "transição, travessia, alívio", "significado": "Travessia para águas calmas: transição, mudança e alívio gradual depois da tormenta."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Sete", "nome": "Sete de Espadas", "simbolo": "♠", "chaves": "estratégia, discrição, astúcia", "significado": "Agir com estratégia e discrição: nem tudo se resolve de frente; cuidado com enganos."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Oito", "nome": "Oito de Espadas", "simbolo": "♠", "chaves": "prisão mental, medo, limitação", "significado": "Sensação de estar preso: medos e crenças limitantes que podem ser desfeitos com clareza."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Nove", "nome": "Nove de Espadas", "simbolo": "♠", "chaves": "ansiedade, preocupação, insônia", "significado": "Preocupação que tira o sono: ansiedade amplificada pela mente; busque apoio e fatos."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Dez", "nome": "Dez de Espadas", "simbolo": "♠", "chaves": "fim doloroso, fundo do poço, encerramento", "significado": "Fim de um ciclo doloroso: o pior já passou; é o ponto de onde só se sobe."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Valete", "nome": "Valete de Espadas", "simbolo": "♠", "chaves": "curiosidade, vigilância, ideias", "significado": "Mente alerta e curiosa: ideias novas, estudo e atenção aos detalhes."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Cavaleiro", "nome": "Cavaleiro de Espadas", "simbolo": "♠", "chaves": "rapidez mental, impulso, debate", "significado": "Pensamento rápido e direto: debates, decisões ágeis e cuidado com palavras cortantes."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Rainha", "nome": "Rainha de Espadas", "simbolo": "♠", "chaves": "lucidez, independência, verdade", "significado": "Lucidez independente: verdade dita com firmeza, experiência e limites claros."}, {"tipo": "menor", "naipe": "Espadas", "posto": "Rei", "nome": "Rei de Espadas", "simbolo": "♠", "chaves": "autoridade intelectual, justiça, estratégia", "significado": "Autoridade da mente: julgamento justo, estratégia e palavra com peso."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Ás", "nome": "Ás de Ouros", "simbolo": "♦", "chaves": "oportunidade, prosperidade, início material", "significado": "Uma semente de prosperidade: oportunidade concreta de ganho, saúde ou novo trabalho."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Dois", "nome": "Dois de Ouros", "simbolo": "♦", "chaves": "equilíbrio, adaptação, malabarismo", "significado": "Equilibrar pratos: administrar tempo, dinheiro e prioridades com flexibilidade."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Três", "nome": "Três de Ouros", "simbolo": "♦", "chaves": "trabalho em equipe, habilidade, construção", "significado": "Construir junto: habilidade reconhecida, trabalho em equipe e obra que avança."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Quatro", "nome": "Quatro de Ouros", "simbolo": "♦", "chaves": "segurança, apego, controle", "significado": "Guardar o que se tem: segurança material, com atenção para não virar apego e medo de perder."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Cinco", "nome": "Cinco de Ouros", "simbolo": "♦", "chaves": "dificuldade, escassez, apoio", "significado": "Tempos difíceis: escassez e sensação de exclusão; buscar e aceitar apoio faz diferença."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Seis", "nome": "Seis de Ouros", "simbolo": "♦", "chaves": "generosidade, troca, ajuda", "significado": "Dar e receber em equilíbrio: generosidade, ajuda mútua e recursos que circulam."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Sete", "nome": "Sete de Ouros", "simbolo": "♦", "chaves": "paciência, investimento, avaliação", "significado": "Esperar a colheita: investimento de longo prazo e avaliação paciente dos resultados."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Oito", "nome": "Oito de Ouros", "simbolo": "♦", "chaves": "dedicação, ofício, aprendizado", "significado": "Mãos na massa: dedicação ao ofício, aprendizado contínuo e capricho no detalhe."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Nove", "nome": "Nove de Ouros", "simbolo": "♦", "chaves": "autonomia, conforto, conquista", "significado": "Conquista pessoal: autonomia financeira, conforto merecido e orgulho sereno."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Dez", "nome": "Dez de Ouros", "simbolo": "♦", "chaves": "legado, família, prosperidade duradoura", "significado": "Prosperidade que atravessa gerações: família, legado e segurança construída."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Valete", "nome": "Valete de Ouros", "simbolo": "♦", "chaves": "estudo, oportunidade, começo prático", "significado": "Começo prático: estudo, nova oportunidade de trabalho e vontade de construir."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Cavaleiro", "nome": "Cavaleiro de Ouros", "simbolo": "♦", "chaves": "constância, rotina, confiabilidade", "significado": "Passo firme e constante: rotina produtiva, confiabilidade e progresso sem pressa."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Rainha", "nome": "Rainha de Ouros", "simbolo": "♦", "chaves": "cuidado prático, abundância, lar", "significado": "Abundância acolhedora: cuidado prático com casa, corpo e recursos, com generosidade."}, {"tipo": "menor", "naipe": "Ouros", "posto": "Rei", "nome": "Rei de Ouros", "simbolo": "♦", "chaves": "prosperidade, gestão, segurança", "significado": "Gestão madura da prosperidade: segurança, sucesso material e responsabilidade com recursos."}];
+const ALL_CARDS = MAJORS.concat(MINORS);
+const ROMAN = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const TITLES = {
+  "inicio":"Angelus Niger — Angeologia e Tarologia",
+  "angeologia":"Angeologia — Angelus Niger",
+  "hierarquia":"Hierarquia Angelical — Angelus Niger",
+  "anjos":"Os 72 Anjos da Cabala — Angelus Niger",
+  "meu-anjo":"Descubra o seu Anjo — Angelus Niger",
+  "tarologia":"Tarologia — Angelus Niger",
+  "maiores":"Arcanos Maiores — Angelus Niger",
+  "menores":"Arcanos Menores — Angelus Niger",
+  "sua-carta":"Sua Carta — Angelus Niger",
+  "cursos":"Cursos e Produtos — Angelus Niger",
+  "privacidade":"Política de Privacidade — Angelus Niger"
+};
+
+/*CALC-BEGIN*/
+function angelForMD(md){
+  for (const a of ANGELS){
+    if (md >= a.ini && md <= a.fim) return a;
+  }
+  return null;
+}
+function angelForDate(month, day){
+  return angelForMD(month * 100 + day);
+}
+/* Anjo do coração: 5 datas por anjo a partir de 20/03, ciclo de 360 dias
+   (os 5 dias dos gênios da humanidade ficam fora). 29/02 segue 28/02. */
+const HEART = {"mapa": {"320": 1, "321": 2, "322": 3, "323": 4, "324": 5, "325": 6, "326": 7, "327": 8, "328": 9, "329": 10, "330": 11, "331": 12, "401": 13, "402": 14, "403": 15, "404": 16, "405": 17, "406": 18, "407": 19, "408": 20, "409": 21, "410": 22, "411": 23, "412": 24, "413": 25, "414": 26, "415": 27, "416": 28, "417": 29, "418": 30, "419": 31, "420": 32, "421": 33, "422": 34, "423": 35, "424": 36, "425": 37, "426": 38, "427": 39, "428": 40, "429": 41, "430": 42, "501": 43, "502": 44, "503": 45, "504": 46, "505": 47, "506": 48, "507": 49, "508": 50, "509": 51, "510": 52, "511": 53, "512": 54, "513": 55, "514": 56, "515": 57, "516": 58, "517": 59, "518": 60, "519": 61, "520": 62, "521": 63, "522": 64, "523": 65, "524": 66, "525": 67, "526": 68, "527": 69, "528": 70, "529": 71, "530": 72, "601": 1, "602": 2, "603": 3, "604": 4, "605": 5, "606": 6, "607": 7, "608": 8, "609": 9, "610": 10, "611": 11, "612": 12, "613": 13, "614": 14, "615": 15, "616": 16, "617": 17, "618": 18, "619": 19, "620": 20, "621": 21, "622": 22, "623": 23, "624": 24, "625": 25, "626": 26, "627": 27, "628": 28, "629": 29, "630": 30, "701": 31, "702": 32, "703": 33, "704": 34, "705": 35, "706": 36, "707": 37, "708": 38, "709": 39, "710": 40, "711": 41, "712": 42, "713": 43, "714": 44, "715": 45, "716": 46, "717": 47, "718": 48, "719": 49, "720": 50, "721": 51, "722": 52, "723": 53, "724": 54, "725": 55, "726": 56, "727": 57, "728": 58, "729": 59, "730": 60, "731": 61, "801": 62, "802": 63, "803": 64, "804": 65, "805": 66, "806": 67, "807": 68, "808": 69, "809": 70, "810": 71, "811": 72, "813": 1, "814": 2, "815": 3, "816": 4, "817": 5, "818": 6, "819": 7, "820": 8, "821": 9, "822": 10, "823": 11, "824": 12, "825": 13, "826": 14, "827": 15, "828": 16, "829": 17, "830": 18, "831": 19, "901": 20, "902": 21, "903": 22, "904": 23, "905": 24, "906": 25, "907": 26, "908": 27, "909": 28, "910": 29, "911": 30, "912": 31, "913": 32, "914": 33, "915": 34, "916": 35, "917": 36, "918": 37, "919": 38, "920": 39, "921": 40, "922": 41, "923": 42, "924": 43, "925": 44, "926": 45, "927": 46, "928": 47, "929": 48, "930": 49, "1001": 50, "1002": 51, "1003": 52, "1004": 53, "1005": 54, "1006": 55, "1007": 56, "1008": 57, "1009": 58, "1010": 59, "1011": 60, "1012": 61, "1013": 62, "1014": 63, "1015": 64, "1016": 65, "1017": 66, "1018": 67, "1019": 68, "1020": 69, "1021": 70, "1022": 71, "1023": 72, "1025": 1, "1026": 2, "1027": 3, "1028": 4, "1029": 5, "1030": 6, "1031": 7, "1101": 8, "1102": 9, "1103": 10, "1104": 11, "1105": 12, "1106": 13, "1107": 14, "1108": 15, "1109": 16, "1110": 17, "1111": 18, "1112": 19, "1113": 20, "1114": 21, "1115": 22, "1116": 23, "1117": 24, "1118": 25, "1119": 26, "1120": 27, "1121": 28, "1122": 29, "1123": 30, "1124": 31, "1125": 32, "1126": 33, "1127": 34, "1128": 35, "1129": 36, "1130": 37, "1201": 38, "1202": 39, "1203": 40, "1204": 41, "1205": 42, "1206": 43, "1207": 44, "1208": 45, "1209": 46, "1210": 47, "1211": 48, "1212": 49, "1213": 50, "1214": 51, "1215": 52, "1216": 53, "1217": 54, "1218": 55, "1219": 56, "1220": 57, "1221": 58, "1222": 59, "1223": 60, "1224": 61, "1225": 62, "1226": 63, "1227": 64, "1228": 65, "1229": 66, "1230": 67, "1231": 68, "101": 69, "102": 70, "103": 71, "104": 72, "106": 1, "107": 2, "108": 3, "109": 4, "110": 5, "111": 6, "112": 7, "113": 8, "114": 9, "115": 10, "116": 11, "117": 12, "118": 13, "119": 14, "120": 15, "121": 16, "122": 17, "123": 18, "124": 19, "125": 20, "126": 21, "127": 22, "128": 23, "129": 24, "130": 25, "131": 26, "201": 27, "202": 28, "203": 29, "204": 30, "205": 31, "206": 32, "207": 33, "208": 34, "209": 35, "210": 36, "211": 37, "212": 38, "213": 39, "214": 40, "215": 41, "216": 42, "217": 43, "218": 44, "219": 45, "220": 46, "221": 47, "222": 48, "223": 49, "224": 50, "225": 51, "226": 52, "227": 53, "228": 54, "301": 55, "302": 56, "303": 57, "304": 58, "305": 59, "306": 60, "307": 61, "308": 62, "309": 63, "310": 64, "311": 65, "312": 66, "313": 67, "314": 68, "315": 69, "316": 70, "317": 71, "318": 72}, "genios": [105, 319, 531, 812, 1024]};
+function heartAngelForDate(month, day){
+  let md = month * 100 + day;
+  if (md === 229) md = 228;
+  if (HEART.genios.includes(md)) return {genio: true};
+  const n = HEART.mapa[String(md)];
+  if (!n) return null;
+  return ANGELS.find(function(a){ return a.n === n; }) || null;
+}
+function heartDatesLabel(a){
+  return a.datas.map(function(d){ return d[1] + " de " + MONTHS[d[0]-1]; }).join(" · ");
+}
+function salmoLabel(a){
+  return a.salmoCat ? a.salmo + " (nas Bíblias católicas, " + a.salmoCat + ")" : a.salmo;
+}
+/*CALC-END*/
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function periodLabel(a){
+  const di = a.ini % 100, mi = Math.floor(a.ini / 100) - 1;
+  const df = a.fim % 100, mf = Math.floor(a.fim / 100) - 1;
+  if (mi === mf) return di + " a " + df + " de " + MONTHS[mi];
+  return di + " de " + MONTHS[mi] + " a " + df + " de " + MONTHS[mf];
+}
+
+/* ---------- Roteamento por hash ---------- */
+const routes = Object.keys(TITLES);
+function currentRoute(){
+  const h = (location.hash || "#inicio").replace("#","");
+  return routes.includes(h) ? h : "inicio";
+}
+function showRoute(focusHeading){
+  const r = currentRoute();
+  document.querySelectorAll("section.page").forEach(function(s){
+    s.classList.toggle("active", s.id === r);
+  });
+  document.querySelectorAll("nav.main a").forEach(function(a){
+    if (a.dataset.route === r) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  document.title = TITLES[r];
+  window.scrollTo(0, 0);
+  if (focusHeading){
+    const h = document.querySelector("#" + r + " h1");
+    if (h) h.focus({preventScroll:true});
+  }
+}
+window.addEventListener("hashchange", function(){ showRoute(true); });
+
+/* ---------- Diálogo de detalhes ---------- */
+const dialog = document.getElementById("detail");
+const dlgTitle = document.getElementById("detail-title");
+const dlgContent = document.getElementById("detail-content");
+function openDetail(title, html){
+  dlgTitle.textContent = title;
+  dlgContent.innerHTML = html;
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open","");
+}
+document.getElementById("detail-close").addEventListener("click", function(){
+  if (typeof dialog.close === "function") dialog.close();
+  else dialog.removeAttribute("open");
+});
+dialog.addEventListener("click", function(e){
+  if (e.target === dialog && typeof dialog.close === "function") dialog.close();
+});
+
+function angelDetailHTML(a){
+  const c = CHOIRS[a.coro];
+  return "<dl class='kv'>" +
+    "<dt>Coro</dt><dd>" + esc(c.nome) + " (arcanjo regente: " + esc(c.arcanjo) + ")</dd>" +
+    "<dt>Período (corpo)</dt><dd>" + esc(periodLabel(a)) + "</dd>" +
+    "<dt>Datas (coração)</dt><dd>" + esc(heartDatesLabel(a)) + "</dd>" +
+    "<dt>Salmo</dt><dd>" + esc(salmoLabel(a)) + "</dd>" +
+    "<dt>Virtudes</dt><dd>" + esc(a.virtude) + "</dd>" +
+    "</dl><p>" + esc(a.desc) + "</p>" +
+    "<p>" + esc(c.nome) + " é o coro de " + esc(c.tema.toLowerCase()) + ". Quem nasce sob " + esc(a.nome) + " encontra, na tradição, um convite a cultivar " + esc(a.virtude.toLowerCase()) + " — lendo o salmo associado como oração de sintonia com esse anjo.</p>" +
+    "<p class='note'>Duas regências: o período de cinco dias indica o anjo do corpo; as cinco datas espalhadas pelo ano indicam o anjo do coração de quem nasce nelas.</p>";
+}
+function cardDetailHTML(card){
+  let sub = card.tipo === "maior"
+    ? "Arcano Maior " + ROMAN[card.numero]
+    : card.posto + " de " + card.naipe + " — Arcano Menor";
+  let html = "<p class='note'>" + esc(sub) + "</p>" +
+    "<dl class='kv'><dt>Palavras-chave</dt><dd>" + esc(card.chaves) + "</dd></dl>" +
+    "<p>" + esc(card.significado) + "</p>";
+  if (card.conselho) html += "<p><strong>Conselho:</strong> " + esc(card.conselho) + "</p>";
+  return html;
+}
+
+/* ---------- Grade dos 72 anjos ---------- */
+const angelGrid = document.getElementById("angel-grid");
+const angelSearch = document.getElementById("angel-search");
+const angelChoir = document.getElementById("angel-choir");
+const angelCount = document.getElementById("angel-count");
+const angelEmpty = document.getElementById("angel-empty");
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function renderAngels(){
+  const q = norm(angelSearch.value.trim());
+  const choir = angelChoir.value;
+  const list = ANGELS.filter(function(a){
+    if (choir !== "" && a.coro !== Number(choir)) return false;
+    if (q && !norm(a.nome).includes(q)) return false;
+    return true;
+  });
+  angelGrid.innerHTML = list.map(function(a){
+    return "<button type='button' class='angel-card' data-angel='" + a.n + "'>" +
+      "<span class='num'>ANJO " + a.n + " · " + esc(CHOIRS[a.coro].nome.toUpperCase()) + "</span>" +
+      "<span class='nm'>" + esc(a.nome) + "</span>" +
+      "<span class='meta'>" + esc(periodLabel(a)) + " · " + esc(a.salmo) + "</span>" +
+      "<span class='virt'>" + esc(a.virtude) + "</span></button>";
+  }).join("");
+  angelCount.textContent = list.length === 72
+    ? "Mostrando os 72 anjos. Toque em um anjo para ver os detalhes."
+    : "Mostrando " + list.length + " anjo(s).";
+  angelEmpty.hidden = list.length > 0;
+  angelGrid.querySelectorAll("[data-angel]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const a = ANGELS.find(function(x){ return x.n === Number(btn.dataset.angel); });
+      openDetail(a.nome, angelDetailHTML(a));
+    });
+  });
+}
+angelSearch.addEventListener("input", renderAngels);
+angelChoir.addEventListener("change", renderAngels);
+
+/* ---------- Calculadora: Descubra o seu Anjo ---------- */
+const angelForm = document.getElementById("angel-form");
+const birthInput = document.getElementById("birth-date");
+const angelError = document.getElementById("angel-error");
+const angelResult = document.getElementById("angel-result");
+angelForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  const v = birthInput.value;
+  if (!v){
+    angelError.textContent = "Informe a sua data de nascimento para descobrir o seu anjo.";
+    angelError.hidden = false;
+    angelResult.innerHTML = "";
+    birthInput.focus();
+    return;
+  }
+  const parts = v.split("-");
+  const month = Number(parts[1]), day = Number(parts[2]);
+  const a = angelForDate(month, day);
+  if (!a){
+    angelError.textContent = "Não foi possível identificar o anjo para essa data. Confira o dia e o mês informados.";
+    angelError.hidden = false;
+    angelResult.innerHTML = "";
+    return;
+  }
+  angelError.hidden = true;
+  const c = CHOIRS[a.coro];
+  const h = heartAngelForDate(month, day);
+  let heartHtml = "";
+  if (h && h.genio){
+    heartHtml = "<article class='card'><h3>Anjo do coração: dia dos gênios da humanidade</h3>" +
+      "<p><strong>" + day + " de " + MONTHS[month-1] + "</strong> é um dos cinco dias do ano que a tradição não atribui a um anjo específico: são os dias dos <strong>gênios da humanidade</strong>, de essência angelical forte e coletiva. Quem nasce num deles tem, pelo coração, uma regência compartilhada por todos os 72 anjos — e o anjo do corpo (" + esc(a.nome) + ") como referência principal.</p></article>";
+  } else if (h){
+    const hc = CHOIRS[h.coro];
+    heartHtml = "<article class='card'><h3>Anjo do coração: " + esc(h.nome) + "</h3>" +
+      "<p>Pela data exata, <strong>" + day + " de " + MONTHS[month-1] + "</strong> é uma das cinco datas de <strong>" + esc(h.nome) + "</strong>, o " + h.n + "º anjo dos 72, do coro dos <strong>" + esc(hc.nome) + "</strong> (arcanjo regente: " + esc(hc.arcanjo) + ").</p>" +
+      "<dl class='kv'>" +
+      "<dt>Datas</dt><dd>" + esc(heartDatesLabel(h)) + "</dd>" +
+      "<dt>Salmo</dt><dd>" + esc(salmoLabel(h)) + "</dd>" +
+      "<dt>Virtudes</dt><dd>" + esc(h.virtude) + "</dd></dl>" +
+      "<p>" + esc(h.desc) + "</p>" +
+      "<p><strong>Interpretação:</strong> o anjo do coração fala da vida interior — dos dons, das inclinações e do caminho da alma. " + esc(h.nome) + " convida a cultivar " + esc(h.virtude.toLowerCase()) + ", com o tom do coro dos " + esc(hc.nome) + ", coro de " + esc(hc.tema.toLowerCase()) + ".</p></article>";
+  }
+  angelResult.innerHTML =
+    "<article class='card'><h3>Anjo do corpo: " + esc(a.nome) + "</h3>" +
+    "<p>Nascidos em <strong>" + day + " de " + MONTHS[month-1] + "</strong> pertencem ao período de <strong>" + esc(a.nome) + "</strong>, o " + a.n + "º anjo dos 72, do coro dos <strong>" + esc(c.nome) + "</strong> (arcanjo regente: " + esc(c.arcanjo) + ").</p>" +
+    "<dl class='kv'>" +
+    "<dt>Período</dt><dd>" + esc(periodLabel(a)) + "</dd>" +
+    "<dt>Salmo</dt><dd>" + esc(salmoLabel(a)) + "</dd>" +
+    "<dt>Virtudes</dt><dd>" + esc(a.virtude) + "</dd></dl>" +
+    "<p>" + esc(a.desc) + "</p>" +
+    "<p><strong>Interpretação:</strong> o anjo do corpo fala do período e da constituição — da energia com que a pessoa chega ao mundo. Na tradição, " + esc(a.nome) + " acompanha quem nasce sob sua regência com o convite de cultivar " + esc(a.virtude.toLowerCase()) + ". Muitos leem o " + esc(a.salmo) + " como oração de sintonia com o anjo regente.</p></article>" +
+    heartHtml +
+    "<p><a class='btn ghost' href='#anjos'>Conhecer os 72 anjos</a> <a class='btn ghost' href='#hierarquia'>Entender os coros</a></p>";
+  angelResult.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+
+/* ---------- Arcanos Maiores ---------- */
+const majorGrid = document.getElementById("major-grid");
+majorGrid.innerHTML = MAJORS.map(function(c){
+  return "<button type='button' class='tarot-card' data-major='" + c.numero + "'>" +
+    "<span class='roman'>" + ROMAN[c.numero] + "</span>" +
+    "<span class='sym' aria-hidden='true'>" + esc(c.simbolo) + "</span>" +
+    "<span class='nm'>" + esc(c.nome) + "</span>" +
+    "<span class='meta'>" + esc(c.chaves) + "</span></button>";
+}).join("");
+majorGrid.querySelectorAll("[data-major]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    const c = MAJORS.find(function(x){ return x.numero === Number(btn.dataset.major); });
+    openDetail(c.nome, cardDetailHTML(c));
+  });
+});
+
+/* ---------- Arcanos Menores ---------- */
+const SUITS = ["Paus","Copas","Espadas","Ouros"];
+const SUIT_THEME = {
+  "Paus":"Paus — ação, energia e trabalho: o naipe do fogo, dos projetos e da vontade.",
+  "Copas":"Copas — emoções, afeto e intuição: o naipe da água, do coração e dos vínculos.",
+  "Espadas":"Espadas — mente, verdade e desafios: o naipe do ar, do pensamento e das decisões.",
+  "Ouros":"Ouros — matéria, trabalho e prosperidade: o naipe da terra, do corpo e dos recursos."
+};
+const suitTabs = document.getElementById("suit-tabs");
+const suitTheme = document.getElementById("suit-theme");
+const minorGrid = document.getElementById("minor-grid");
+let activeSuit = "Paus";
+suitTabs.innerHTML = SUITS.map(function(s){
+  return "<button type='button' data-suit='" + s + "' aria-pressed='" + (s === activeSuit) + "'>" + s + "</button>";
+}).join("");
+function renderMinors(){
+  suitTheme.textContent = SUIT_THEME[activeSuit];
+  suitTabs.querySelectorAll("[data-suit]").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.dataset.suit === activeSuit));
+  });
+  const list = MINORS.filter(function(c){ return c.naipe === activeSuit; });
+  minorGrid.innerHTML = list.map(function(c){
+    return "<button type='button' class='tarot-card' data-minor='" + esc(c.nome) + "'>" +
+      "<span class='sym' aria-hidden='true'>" + esc(c.simbolo) + "</span>" +
+      "<span class='nm'>" + esc(c.nome) + "</span>" +
+      "<span class='meta'>" + esc(c.chaves) + "</span></button>";
+  }).join("");
+  minorGrid.querySelectorAll("[data-minor]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const c = MINORS.find(function(x){ return x.nome === btn.dataset.minor; });
+      openDetail(c.nome, cardDetailHTML(c));
+    });
+  });
+}
+suitTabs.querySelectorAll("[data-suit]").forEach(function(b){
+  b.addEventListener("click", function(){ activeSuit = b.dataset.suit; renderMinors(); });
+});
+
+/* ---------- Sua Carta ---------- */
+const flip = document.getElementById("flip");
+const flipSym = document.getElementById("flip-sym");
+const flipName = document.getElementById("flip-name");
+const flipSub = document.getElementById("flip-sub");
+const drawBtn = document.getElementById("draw-btn");
+const drawResult = document.getElementById("draw-result");
+let lastDraw = -1;
+drawBtn.addEventListener("click", function(){
+  let i;
+  do { i = Math.floor(Math.random() * ALL_CARDS.length); } while (ALL_CARDS.length > 1 && i === lastDraw);
+  lastDraw = i;
+  const c = ALL_CARDS[i];
+  flip.classList.remove("flipped");
+  drawResult.innerHTML = "";
+  setTimeout(function(){
+    flipSym.textContent = c.simbolo;
+    flipName.textContent = c.nome;
+    flipSub.textContent = c.tipo === "maior" ? "Arcano Maior " + ROMAN[c.numero] : c.posto + " de " + c.naipe;
+    flip.classList.add("flipped");
+    drawResult.innerHTML =
+      "<article class='card'><h3>" + esc(c.nome) + "</h3>" + cardDetailHTML(c) +
+      "<p><strong>Para refletir:</strong> onde esta carta toca a sua pergunta ou o seu momento? Anote a primeira associação que vier — costuma ser a mais verdadeira.</p>" +
+      "<p><button class='btn ghost' type='button' id='draw-again'>Tirar outra carta</button></p></article>";
+    const again = document.getElementById("draw-again");
+    if (again) again.addEventListener("click", function(){ drawBtn.click(); });
+    drawBtn.textContent = "Tirar outra carta";
+  }, 260);
+});
+
+/* ---------- Início: anjo e carta do dia ---------- */
+function renderDaily(){
+  const now = new Date();
+  const a = angelForDate(now.getMonth() + 1, now.getDate());
+  const h = heartAngelForDate(now.getMonth() + 1, now.getDate());
+  const el = document.getElementById("anjo-dia");
+  if (el && h && h.genio){
+    el.innerHTML = "<p><strong>Dia dos gênios da humanidade</strong> — hoje é um dos cinco dias do ano sem um anjo específico: a regência é coletiva, dos 72 anjos.</p>" +
+      (a ? "<p class='note'>Período atual: " + esc(a.nome) + " (" + esc(periodLabel(a)) + ") · " + esc(a.salmo) + "</p>" : "");
+  } else if (el && h){
+    el.innerHTML = "<p><strong>" + esc(h.nome) + "</strong> — " + esc(CHOIRS[h.coro].nome) + ", anjo do dia de hoje.</p><p>" + esc(h.desc) + "</p><p class='note'>" + esc(h.salmo) + " · " + esc(h.virtude) + "</p>" +
+      (a ? "<p class='note'>Período atual: " + esc(a.nome) + " (" + esc(periodLabel(a)) + ")</p>" : "");
+  } else if (a && el){
+    el.innerHTML = "<p><strong>" + esc(a.nome) + "</strong> — " + esc(CHOIRS[a.coro].nome) + ", regente de " + esc(periodLabel(a)) + ".</p><p>" + esc(a.desc) + "</p><p class='note'>" + esc(a.salmo) + " · " + esc(a.virtude) + "</p>";
+  }
+  const seed = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
+  const c = ALL_CARDS[seed % ALL_CARDS.length];
+  const cel = document.getElementById("carta-dia");
+  if (c && cel){
+    cel.innerHTML = "<p><strong>" + esc(c.nome) + "</strong> — " + esc(c.chaves) + ".</p><p>" + esc(c.significado) + "</p>";
+  }
+}
+
+/* ---------- Inicialização ---------- */
+renderAngels();
+renderMinors();
+renderDaily();
+showRoute(false);
+document.getElementById("year").textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
